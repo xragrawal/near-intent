@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 Cross-Chain Prediction Market - Workshop Demo</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            color: #1a1a1a;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 16px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #e5e5e5;
+            border-radius: 12px;
+        }
+        
+        .section h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #555;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        button:hover {
+            background: #5a67d8;
+            transform: translateY(-1px);
+        }
+        
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .status {
+            padding: 10px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        
+        .status.success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #10b981;
+        }
+        
+        .status.error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #ef4444;
+        }
+        
+        .status.info {
+            background: #dbeafe;
+            color: #1e40af;
+            border: 1px solid #3b82f6;
+        }
+        
+        .chain-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            background: #f3f4f6;
+            border-radius: 4px;
+            font-size: 12px;
+            color: #374151;
+            margin-left: 10px;
+        }
+        
+        .intent-preview {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        
+        .demo-flow {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .demo-step {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            border: 2px solid #e5e5e5;
+            border-radius: 8px;
+        }
+        
+        .demo-step.active {
+            border-color: #667eea;
+            background: #f8fafc;
+        }
+        
+        .demo-step.completed {
+            border-color: #10b981;
+            background: #d1fae5;
+        }
+        
+        .logs {
+            background: #1a1a1a;
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 12px;
+            height: 200px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🎯 Cross-Chain Prediction Market</h1>
+            <p>Workshop-Aligned Smart Wallet Demo - Use any chain, trade on NEAR!</p>
+        </div>
+
+        <!-- Demo Flow Steps -->
+        <div class="demo-flow">
+            <div class="demo-step" id="step-1">
+                <h4>1️⃣ Setup</h4>
+                <p>Initialize & Link Account</p>
+            </div>
+            <div class="demo-step" id="step-2">
+                <h4>2️⃣ Session</h4>
+                <p>Create Gasless Session</p>
+            </div>
+            <div class="demo-step" id="step-3">
+                <h4>3️⃣ Intent</h4>
+                <p>Execute Cross-Chain Trade</p>
+            </div>
+            <div class="demo-step" id="step-4">
+                <h4>4️⃣ Complete</h4>
+                <p>Track Progress & Success</p>
+            </div>
+        </div>
+
+        <!-- Step 1: Account Setup -->
+        <div class="section" id="setup-section">
+            <h3>🔗 Step 1: Cross-Chain Account Setup</h3>
+            
+            <div class="form-group">
+                <label>NEAR Account ID:</label>
+                <input type="text" id="near-account" placeholder="alice.testnet" value="alice.testnet">
+            </div>
+            
+            <div class="form-group">
+                <label>Source Chain:</label>
+                <select id="source-chain">
+                    <option value="1">Ethereum (1)</option>
+                    <option value="137">Polygon (137)</option>
+                    <option value="42161">Arbitrum (42161)</option>
+                    <option value="10">Optimism (10)</option>
+                    <option value="8453">Base (8453)</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Source Address:</label>
+                <input type="text" id="source-address" placeholder="0x742d35cc6e8a00dc72b0a9e4a8c52a25c8c12345" value="0x742d35cc6e8a00dc72b0a9e4a8c52a25c8c12345">
+            </div>
+            
+            <button onclick="initializeAndLink()">🚀 Initialize Smart Wallet</button>
+            <div id="setup-status"></div>
+        </div>
+
+        <!-- Step 2: Session Creation -->
+        <div class="section" id="session-section" style="display: none;">
+            <h3>🔑 Step 2: Create Gasless Session</h3>
+            
+            <div class="form-group">
+                <label>Max Amount per Intent (USDC):</label>
+                <input type="number" id="max-per-intent" value="100">
+            </div>
+            
+            <div class="form-group">
+                <label>Max Total Amount (USDC):</label>
+                <input type="number" id="max-total" value="1000">
+            </div>
+            
+            <div class="form-group">
+                <label>Session Duration (hours):</label>
+                <input type="number" id="session-duration" value="1">
+            </div>
+            
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="gasless-enabled" checked>
+                    Enable Gasless Transactions
+                </label>
+            </div>
+            
+            <button onclick="createSession()">🔑 Create Session</button>
+            <div id="session-status"></div>
+        </div>
+
+        <!-- Step 3: Cross-Chain Intent -->
+        <div class="section" id="intent-section" style="display: none;">
+            <h3>🎯 Step 3: Execute Cross-Chain Intent</h3>
+            
+            <div class="form-group">
+                <label>Prediction Market:</label>
+                <select id="market-id">
+                    <option value="btc_100k_2025">BTC reaches $100K in 2025</option>
+                    <option value="eth_10k_2024">ETH reaches $10K in 2024</option>
+                    <option value="near_50_2025">NEAR reaches $50 in 2025</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Intent Type:</label>
+                <select id="intent-type">
+                    <option value="BuyShares">Buy Shares</option>
+                    <option value="SellShares">Sell Shares</option>
+                    <option value="MintComplete">Mint Complete Set</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Outcome Prediction:</label>
+                <select id="outcome">
+                    <option value="1">YES (Bullish) 📈</option>
+                    <option value="0">NO (Bearish) 📉</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Amount (USDC):</label>
+                <input type="number" id="trade-amount" value="50">
+            </div>
+            
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="return-to-source" checked>
+                    Return winnings to source chain
+                </label>
+            </div>
+            
+            <button onclick="executeIntent()">🎯 Execute Cross-Chain Intent</button>
+            <div id="intent-status"></div>
+        </div>
+
+        <!-- Step 4: Results -->
+        <div class="section" id="results-section" style="display: none;">
+            <h3>✅ Step 4: Transaction Complete!</h3>
+            
+            <div class="intent-preview" id="final-results">
+                <h4>🎉 Success! Your cross-chain intent was executed.</h4>
+                <p>The system handled all the complexity while you just expressed your goal!</p>
+            </div>
+            
+            <button onclick="resetDemo()">🔄 Try Another Trade</button>
+        </div>
+
+        <!-- Console Logs -->
+        <div class="logs" id="console-logs">
+            Welcome to Cross-Chain Prediction Market Demo!<br>
+            This demonstrates the Workshop-aligned Smart Wallet hybrid architecture.<br>
+            <br>
+        </div>
+    </div>
+
+    <script type="module">
+        // Mock Smart Wallet SDK for demo purposes
+        let currentStep = 1;
+        let smartWallet = null;
+        
+        window.log = function(message, type = 'info') {
+            const logs = document.getElementById('console-logs');
+            const timestamp = new Date().toLocaleTimeString();
+            logs.innerHTML += `<span style="color: ${type === 'error' ? '#ff6b6b' : type === 'success' ? '#51cf66' : '#74c0fc'}">[${timestamp}] ${message}</span><br>`;
+            logs.scrollTop = logs.scrollHeight;
+        }
+
+        window.updateStatus = function(elementId, message, type = 'info') {
+            const element = document.getElementById(elementId);
+            element.innerHTML = `<div class="status ${type}">${message}</div>`;
+        }
+
+        window.updateStep = function(step) {
+            // Update visual flow
+            document.querySelectorAll('.demo-step').forEach(el => el.classList.remove('active', 'completed'));
+            
+            for (let i = 1; i <= 4; i++) {
+                const stepEl = document.getElementById(`step-${i}`);
+                if (i < step) {
+                    stepEl.classList.add('completed');
+                } else if (i === step) {
+                    stepEl.classList.add('active');
+                }
+            }
+
+            // Show/hide sections
+            document.querySelectorAll('.section').forEach(section => {
+                if (section.id === `${['', 'setup', 'session', 'intent', 'results'][step]}-section`) {
+                    section.style.display = 'block';
+                }
+            });
+
+            currentStep = step;
+        }
+
+        window.initializeAndLink = async function() {
+            try {
+                log('🚀 Initializing Smart Wallet SDK...');
+                updateStatus('setup-status', 'Initializing...', 'info');
+
+                const nearAccount = document.getElementById('near-account').value;
+                const sourceChain = document.getElementById('source-chain').value;
+                const sourceAddress = document.getElementById('source-address').value;
+
+                // Simulate SDK initialization
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                log(`✅ Smart Wallet SDK initialized for ${nearAccount}`);
+
+                // Simulate cross-chain linking
+                log(`🔗 Linking ${sourceAddress} on chain ${sourceChain}...`);
+                await new Promise(resolve => setTimeout(resolve, 2000));
+                
+                const derivedAccount = `eth${sourceAddress.slice(2, 10)}.${nearAccount}`;
+                log(`✅ Cross-chain account linked: ${sourceAddress} -> ${derivedAccount}`, 'success');
+
+                smartWallet = {
+                    account: nearAccount,
+                    sourceChain,
+                    sourceAddress,
+                    derivedAccount
+                };
+
+                updateStatus('setup-status', '✅ Smart Wallet initialized and cross-chain account linked!', 'success');
+                
+                setTimeout(() => {
+                    updateStep(2);
+                    document.getElementById('session-section').style.display = 'block';
+                }, 1500);
+
+            } catch (error) {
+                log(`❌ Setup failed: ${error.message}`, 'error');
+                updateStatus('setup-status', `❌ Setup failed: ${error.message}`, 'error');
+            }
+        }
+
+        window.createSession = async function() {
+            try {
+                log('🔑 Creating gasless session...');
+                updateStatus('session-status', 'Creating session...', 'info');
+
+                const maxPerIntent = document.getElementById('max-per-intent').value;
+                const maxTotal = document.getElementById('max-total').value;
+                const duration = document.getElementById('session-duration').value;
+                const gaslessEnabled = document.getElementById('gasless-enabled').checked;
+
+                // Simulate session creation
+                await new Promise(resolve => setTimeout(resolve, 1500));
+                
+                const sessionId = `session_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+                log(`✅ Session created: ${sessionId}`, 'success');
+                log(`📋 Permissions: ${maxPerIntent} USDC per intent, ${maxTotal} USDC total`);
+                log(`⛽ Gasless transactions: ${gaslessEnabled ? 'Enabled' : 'Disabled'}`);
+
+                smartWallet.sessionId = sessionId;
+                smartWallet.permissions = { maxPerIntent, maxTotal, gaslessEnabled };
+
+                updateStatus('session-status', `✅ Session created! Gasless transactions ${gaslessEnabled ? 'enabled' : 'disabled'}.`, 'success');
+                
+                setTimeout(() => {
+                    updateStep(3);
+                    document.getElementById('intent-section').style.display = 'block';
+                }, 1500);
+
+            } catch (error) {
+                log(`❌ Session creation failed: ${error.message}`, 'error');
+                updateStatus('session-status', `❌ Failed: ${error.message}`, 'error');
+            }
+        }
+
+        window.executeIntent = async function() {
+            try {
+                const marketId = document.getElementById('market-id').value;
+                const intentType = document.getElementById('intent-type').value;
+                const outcome = document.getElementById('outcome').value;
+                const amount = document.getElementById('trade-amount').value;
+                const returnToSource = document.getElementById('return-to-source').checked;
+
+                log(`🎯 Executing cross-chain intent...`);
+                log(`📊 Market: ${marketId}`);
+                log(`💰 ${intentType}: ${amount} USDC on ${outcome === '1' ? 'YES' : 'NO'}`);
+                log(`🌉 Source: ${smartWallet.sourceAddress} (${getChainName(smartWallet.sourceChain)})`);
+                
+                updateStatus('intent-status', 'Executing cross-chain intent...', 'info');
+
+                // Simulate progress tracking
+                const steps = [
+                    'Signature Verification',
+                    'Bridge Initiation',
+                    'Confirmation Waiting', 
+                    'Bridge Processing',
+                    'Settlement'
+                ];
+
+                for (let i = 0; i < steps.length; i++) {
+                    await new Promise(resolve => setTimeout(resolve, 2000));
+                    log(`📊 Progress: ${i + 1}/${steps.length} - ${steps[i]}...`);
+                    updateStatus('intent-status', `${steps[i]}... (${i + 1}/${steps.length})`, 'info');
+                }
+
+                // Success!
+                log(`✅ Cross-chain intent executed successfully!`, 'success');
+                log(`🎉 Your ${intentType} order for ${amount} USDC has been processed!`);
+                
+                if (returnToSource) {
+                    log(`🔄 Winnings will be returned to ${smartWallet.sourceAddress} on ${getChainName(smartWallet.sourceChain)}`);
+                }
+
+                updateStatus('intent-status', '✅ Cross-chain intent completed successfully!', 'success');
+                
+                setTimeout(() => {
+                    updateStep(4);
+                    document.getElementById('results-section').style.display = 'block';
+                    
+                    document.getElementById('final-results').innerHTML = `
+                        <h4>🎉 Cross-Chain Intent Completed Successfully!</h4>
+                        <p><strong>Market:</strong> ${marketId}</p>
+                        <p><strong>Action:</strong> ${intentType} ${amount} USDC on ${outcome === '1' ? 'YES' : 'NO'}</p>
+                        <p><strong>Source:</strong> ${getChainName(smartWallet.sourceChain)}</p>
+                        <p><strong>Return to Source:</strong> ${returnToSource ? 'Yes' : 'No'}</p>
+                        <br>
+                        <p style="color: #10b981; font-weight: 500;">
+                            ✨ The Smart Wallet handled all the complexity - bridge verification, 
+                            cross-chain coordination, and settlement - while you just expressed your goal!
+                        </p>
+                    `;
+                }, 2000);
+
+            } catch (error) {
+                log(`❌ Intent execution failed: ${error.message}`, 'error');
+                updateStatus('intent-status', `❌ Failed: ${error.message}`, 'error');
+            }
+        }
+
+        window.resetDemo = function() {
+            smartWallet = null;
+            currentStep = 1;
+            
+            // Reset form values
+            document.getElementById('near-account').value = 'alice.testnet';
+            document.getElementById('trade-amount').value = '50';
+            document.getElementById('gasless-enabled').checked = true;
+            document.getElementById('return-to-source').checked = true;
+            
+            // Hide all sections except setup
+            document.querySelectorAll('.section').forEach(section => {
+                section.style.display = section.id === 'setup-section' ? 'block' : 'none';
+            });
+            
+            // Clear status
+            ['setup-status', 'session-status', 'intent-status'].forEach(id => {
+                document.getElementById(id).innerHTML = '';
+            });
+            
+            updateStep(1);
+            log('🔄 Demo reset - ready for another cross-chain trade!');
+        }
+
+        function getChainName(chainId) {
+            const chains = {
+                '1': 'Ethereum',
+                '137': 'Polygon', 
+                '42161': 'Arbitrum',
+                '10': 'Optimism',
+                '8453': 'Base'
+            };
+            return chains[chainId] || `Chain ${chainId}`;
+        }
+
+        // Initialize demo
+        log('🎯 Cross-Chain Prediction Market Demo Ready!');
+        log('This demonstrates the Workshop-aligned Smart Wallet hybrid architecture.');
+        log('Frontend handles UX & keys, Backend handles security & state.');
+        log('');
+        updateStep(1);
+    </script>
+</body>
+</html>

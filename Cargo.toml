@@ -1,0 +1,82 @@
+[package]
+name = "prediction_marketplace"
+version = "0.1.0"
+edition = "2021"
+authors = ["Your Name <your.email@example.com>"]
+description = "Intent-based prediction marketplace on NEAR"
+repository = "https://github.com/yourusername/prediction-marketplace"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+# NEAR SDK for smart contract development
+near-sdk = { version = "5.15.1", features = ["legacy"] }
+
+# Required for borsh serialization
+borsh = { version = "1.0", features = ["derive"] }
+
+# For hashing operations
+hex = "0.4"
+
+# For cross-chain signature verification (on-chain verification only)
+bs58 = "0.4"
+
+[dev-dependencies]
+# For unit tests
+near-sdk = { version = "5.15.1", features = ["unit-testing"] }
+
+# For integration tests  
+near-workspaces = { version = "0.15", features = ["unstable"] }
+tokio = { version = "1.0", features = ["full"] }
+serde_json = "1.0"
+
+# Note: Bridge operations handled by JavaScript SDK off-chain
+# See: https://github.com/Near-One/bridge-sdk-js for off-chain bridge client
+
+# For end-to-end flow tests
+orderbook-service = { path = "orderbook-service" }
+uuid = { version = "1.0", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+serde = { version = "1.0", features = ["derive"] }
+rand = "0.8"
+
+[profile.release]
+codegen-units = 1
+# Tell `rustc` to optimize for small code size.
+opt-level = "z"
+lto = true
+debug = false
+panic = "abort"
+# Opt into extra safety checks on arithmetic operations
+overflow-checks = true
+
+[profile.dev]
+# Enable debug symbols for better error messages in development
+debug = true
+overflow-checks = true
+
+
+[features]
+default = []
+# Feature for enabling additional logging in development
+dev-logging = []
+# Feature for test-only functions
+test-utils = []
+
+[workspace]
+# If you have multiple contracts or packages, list them here
+members = [
+    ".",
+    "orderbook-service",
+    # "integration-tests",  # Uncomment if you have separate integration test package
+]
+
+# Exclude contracts to build them separately and avoid #[near_bindgen] conflicts
+exclude = [
+    "contracts/verifier",
+    "contracts/solver",
+    "contracts/ctf",
+    "contracts/resolver",
+]
+

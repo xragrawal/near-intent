@@ -1,0 +1,121 @@
+warning: unused variable: `state`
+   --> orderbook-service/src/api/handlers.rs:236:50
+    |
+236 | async fn websocket_connection(socket: WebSocket, state: AppState) {
+    |                                                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_state`
+    |
+    = note: `#[warn(unused_variables)]` on by default
+
+warning: unused variable: `contract_id`
+   --> orderbook-service/src/near_client/mod.rs:147:9
+    |
+147 |         contract_id: &str,
+    |         ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_contract_id`
+
+warning: unused variable: `args`
+   --> orderbook-service/src/near_client/mod.rs:149:9
+    |
+149 |         args: Vec<u8>,
+    |         ^^^^ help: if this is intentional, prefix it with an underscore: `_args`
+
+warning: field `settlement_manager` is never read
+  --> orderbook-service/src/matching/mod.rs:24:5
+   |
+20 | pub struct MatchingEngine {
+   |            -------------- field in this struct
+...
+24 |     settlement_manager: Arc<SettlementManager>,
+   |     ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: field `pending_settlements` is never read
+  --> orderbook-service/src/matching/settlement.rs:18:5
+   |
+15 | pub struct SettlementManager {
+   |            ----------------- field in this struct
+...
+18 |     pending_settlements: HashMap<Uuid, SettlementBatch>,
+   |     ^^^^^^^^^^^^^^^^^^^
+
+warning: fields `signer_account` and `verifier_contract` are never read
+  --> orderbook-service/src/near_client/mod.rs:17:5
+   |
+15 | pub struct NearClient {
+   |            ---------- fields in this struct
+16 |     solver_account: AccountId,
+17 |     signer_account: AccountId,
+   |     ^^^^^^^^^^^^^^
+18 |     verifier_contract: AccountId,
+   |     ^^^^^^^^^^^^^^^^^
+
+warning: unused `std::result::Result` that must be used
+  --> orderbook-service/src/matching/mod.rs:42:13
+   |
+42 |             settlement_manager_clone.run(trade_receiver).await;
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: this `Result` may be an `Err` variant, which should be handled
+   = note: `#[warn(unused_must_use)]` on by default
+help: use `let _ = ...` to ignore the resulting value
+   |
+42 |             let _ = settlement_manager_clone.run(trade_receiver).await;
+   |             +++++++
+
+warning: `orderbook-service` (lib) generated 7 warnings
+    Finished `release` profile [optimized] target(s) in 0.41s
+     Running `/Users/ash/intent-marketplace/hello-near/target/release/orderbook-service`
+[2m2025-08-25T19:23:59.403955Z[0m [32m INFO[0m [2morderbook_service[0m[2m:[0m Starting NEAR Prediction Marketplace Orderbook Service
+[2m2025-08-25T19:23:59.404046Z[0m [32m INFO[0m [2morderbook_service::matching[0m[2m:[0m Matching engine started
+[2m2025-08-25T19:23:59.404056Z[0m [32m INFO[0m [2morderbook_service::matching[0m[2m:[0m Restoring orderbooks from database...
+[2m2025-08-25T19:23:59.404063Z[0m [32m INFO[0m [2morderbook_service::matching[0m[2m:[0m Restored 0 markets
+[2m2025-08-25T19:23:59.404060Z[0m [32m INFO[0m [2morderbook_service::matching::settlement[0m[2m:[0m Settlement manager started
+[2m2025-08-25T19:23:59.404183Z[0m [32m INFO[0m [2morderbook_service[0m[2m:[0m Orderbook service listening on http://0.0.0.0:8080
+[2m2025-08-25T19:25:12.442977Z[0m [32m INFO[0m [2morderbook_service::solver_integration[0m[2m:[0m Processing solver order: order_test_intent_1756064749_1756149912441
+[2m2025-08-25T19:25:12.443158Z[0m [32m INFO[0m [2morderbook_service::matching::engine[0m[2m:[0m Market order partially filled: 10000000 remaining
+[2m2025-08-25T19:25:12.443165Z[0m [32m INFO[0m [2morderbook_service::matching::engine[0m[2m:[0m Market order generated 0 trades
+[2m2025-08-25T19:25:12.443170Z[0m [32m INFO[0m [2morderbook_service::matching[0m[2m:[0m Order 80789486-ff46-4bf1-84b1-38628445404f submitted, generated 0 trades
+[2m2025-08-25T19:25:12.443173Z[0m [32m INFO[0m [2morderbook_service::solver_integration[0m[2m:[0m Processed solver order order_test_intent_1756064749_1756149912441 -> 0 trades
+[2m2025-08-25T19:25:12.443912Z[0m [32m INFO[0m [2morderbook_service::solver_integration[0m[2m:[0m Processing solver order: order_simple_test_1756149030_1756149912443
+[2m2025-08-25T19:25:12.443924Z[0m [32m INFO[0m [2morderbook_service::matching::engine[0m[2m:[0m Market order partially filled: 5000000 remaining
+[2m2025-08-25T19:25:12.443928Z[0m [32m INFO[0m [2morderbook_service::matching::engine[0m[2m:[0m Market order generated 0 trades
+[2m2025-08-25T19:25:12.443932Z[0m [32m INFO[0m [2morderbook_service::matching[0m[2m:[0m Order 334277e0-bff2-4c52-be30-054296b530a6 submitted, generated 0 trades
+[2m2025-08-25T19:25:12.443934Z[0m [32m INFO[0m [2morderbook_service::solver_integration[0m[2m:[0m Processed solver order order_simple_test_1756149030_1756149912443 -> 0 trades
+[2m2025-08-25T19:25:12.444401Z[0m [32m INFO[0m [2morderbook_service::solver_integration[0m[2m:[0m Processing solver order: order_complete_flow_test_1756149193_1756149912444
+[2m2025-08-25T19:25:12.444412Z[0m [32m INFO[0m [2morderbook_service::matching::engine[0m[2m:[0m Market order partially filled: 2000000 remaining
+[2m2025-08-25T19:25:12.444415Z[0m [32m INFO[0m [2morderbook_service::matching::engine[0m[2m:[0m Market order generated 0 trades
+[2m2025-08-25T19:25:12.444418Z[0m [32m INFO[0m [2morderbook_service::matching[0m[2m:[0m Order f4ff957f-4fec-4f98-b205-9f26eca8b76f submitted, generated 0 trades
+[2m2025-08-25T19:25:12.444422Z[0m [32m INFO[0m [2morderbook_service::solver_integration[0m[2m:[0m Processed solver order order_complete_flow_test_1756149193_1756149912444 -> 0 trades
+[2m2025-08-25T19:25:12.445016Z[0m [32m INFO[0m [2morderbook_service::solver_integration[0m[2m:[0m Processing solver order: order_buy_limit_1756149650_1756149912444
+[2m2025-08-25T19:25:12.445024Z[0m [32m INFO[0m [2morderbook_service::matching::engine[0m[2m:[0m Limit order generated 0 trades
+[2m2025-08-25T19:25:12.445027Z[0m [32m INFO[0m [2morderbook_service::matching[0m[2m:[0m Order 3320121d-11be-4e36-8b4f-e0db7478ff68 submitted, generated 0 trades
+[2m2025-08-25T19:25:12.445030Z[0m [32m INFO[0m [2morderbook_service::solver_integration[0m[2m:[0m Processed solver order order_buy_limit_1756149650_1756149912444 -> 0 trades
+[2m2025-08-25T19:25:12.445547Z[0m [32m INFO[0m [2morderbook_service::solver_integration[0m[2m:[0m Processing solver order: order_sell_market_1756149673_1756149912445
+[2m2025-08-25T19:25:12.445558Z[0m [32m INFO[0m [2morderbook_service::matching::engine[0m[2m:[0m Market order generated 1 trades
+[2m2025-08-25T19:25:12.445562Z[0m [32m INFO[0m [2morderbook_service::matching[0m[2m:[0m Order d32efe96-437b-40de-aa20-a237d9813bff submitted, generated 1 trades
+[2m2025-08-25T19:25:12.445568Z[0m [32m INFO[0m [2morderbook_service::solver_integration[0m[2m:[0m Settling trade ea580220-72b0-4954-a754-60fd114f63dd via solver contract: 5000000 DIRECT @ 6000 bps
+[2m2025-08-25T19:25:12.496722Z[0m [32m INFO[0m [2morderbook_service::solver_integration[0m[2m:[0m Trade ea580220-72b0-4954-a754-60fd114f63dd settlement submitted to solver: execute_trade_1756149912_simulation
+[2m2025-08-25T19:25:12.496757Z[0m [32m INFO[0m [2morderbook_service::solver_integration[0m[2m:[0m Processed solver order order_sell_market_1756149673_1756149912445 -> 1 trades
+[2m2025-08-25T19:25:14.406109Z[0m [32m INFO[0m [2morderbook_service::matching::settlement[0m[2m:[0m Settling batch of 1 trades
+[2m2025-08-25T19:25:14.406248Z[0m [32m INFO[0m [2morderbook_service::near_client[0m[2m:[0m Executing direct trade: 5000000 @ 6000 between ashpk20.testnet and alice.ashpk20.testnet
+[2m2025-08-25T19:25:14.458724Z[0m [32m INFO[0m [2morderbook_service::near_client[0m[2m:[0m Direct trade executed successfully: execute_trade_1756149914_simulation
+[2m2025-08-25T19:25:14.458867Z[0m [32m INFO[0m [2morderbook_service::matching::settlement[0m[2m:[0m Direct trade ea580220-72b0-4954-a754-60fd114f63dd settled: execute_trade_1756149914_simulation
+[2m2025-08-25T19:25:47.855117Z[0m [32m INFO[0m [2morderbook_service::solver_integration[0m[2m:[0m Processing solver order: order_orderbook_buy_1756149932_1756149947853
+[2m2025-08-25T19:25:47.855329Z[0m [32m INFO[0m [2morderbook_service::matching::engine[0m[2m:[0m Limit order generated 0 trades
+[2m2025-08-25T19:25:47.855342Z[0m [32m INFO[0m [2morderbook_service::matching[0m[2m:[0m Order 33d52ec9-e06a-47bc-8126-765e12d5cd6f submitted, generated 0 trades
+[2m2025-08-25T19:25:47.855353Z[0m [32m INFO[0m [2morderbook_service::solver_integration[0m[2m:[0m Processed solver order order_orderbook_buy_1756149932_1756149947853 -> 0 trades
+[2m2025-08-25T19:55:30.852179Z[0m [32m INFO[0m [2morderbook_service::matching[0m[2m:[0m Expired 6 orders
+[2m2025-08-26T04:03:24.907735Z[0m [32m INFO[0m [2morderbook_service::solver_integration[0m[2m:[0m Processing solver order: test_direct_order_001
+[2m2025-08-26T04:03:24.908113Z[0m [32m INFO[0m [2morderbook_service::matching::engine[0m[2m:[0m Limit order generated 0 trades
+[2m2025-08-26T04:03:24.908120Z[0m [32m INFO[0m [2morderbook_service::matching[0m[2m:[0m Order b6ea1a85-e63d-4313-a62f-0b57c7e8a593 submitted, generated 0 trades
+[2m2025-08-26T04:03:24.908124Z[0m [32m INFO[0m [2morderbook_service::solver_integration[0m[2m:[0m Processed solver order test_direct_order_001 -> 0 trades
+[2m2025-08-26T04:03:48.328628Z[0m [32m INFO[0m [2morderbook_service::solver_integration[0m[2m:[0m Processing solver order: test_direct_sell_001
+[2m2025-08-26T04:03:48.328812Z[0m [32m INFO[0m [2morderbook_service::matching::engine[0m[2m:[0m Market order generated 1 trades
+[2m2025-08-26T04:03:48.328820Z[0m [32m INFO[0m [2morderbook_service::matching[0m[2m:[0m Order 822f51c8-21fa-4367-9a07-3be81a7b35a1 submitted, generated 1 trades
+[2m2025-08-26T04:03:48.328828Z[0m [32m INFO[0m [2morderbook_service::solver_integration[0m[2m:[0m Settling trade dbef3d4b-23cd-40dd-9efd-0f0a475a9da8 via solver contract: 500000 DIRECT @ 5000 bps
+[2m2025-08-26T04:03:48.380896Z[0m [32m INFO[0m [2morderbook_service::solver_integration[0m[2m:[0m Trade dbef3d4b-23cd-40dd-9efd-0f0a475a9da8 settlement submitted to solver: execute_trade_1756181028_simulation
+[2m2025-08-26T04:03:48.380918Z[0m [32m INFO[0m [2morderbook_service::solver_integration[0m[2m:[0m Processed solver order test_direct_sell_001 -> 1 trades
+[2m2025-08-26T04:03:49.608408Z[0m [32m INFO[0m [2morderbook_service::matching::settlement[0m[2m:[0m Settling batch of 1 trades
+[2m2025-08-26T04:03:49.608451Z[0m [32m INFO[0m [2morderbook_service::near_client[0m[2m:[0m Executing direct trade: 500000 @ 5000 between ashpk20.testnet and alice.ashpk20.testnet
+[2m2025-08-26T04:03:49.659852Z[0m [32m INFO[0m [2morderbook_service::near_client[0m[2m:[0m Direct trade executed successfully: execute_trade_1756181029_simulation
+[2m2025-08-26T04:03:49.659897Z[0m [32m INFO[0m [2morderbook_service::matching::settlement[0m[2m:[0m Direct trade dbef3d4b-23cd-40dd-9efd-0f0a475a9da8 settled: execute_trade_1756181029_simulation

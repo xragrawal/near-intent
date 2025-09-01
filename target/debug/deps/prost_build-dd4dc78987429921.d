@@ -1,0 +1,16 @@
+/Users/ash/intent-marketplace/hello-near/target/debug/deps/libprost_build-dd4dc78987429921.rmeta: /Users/ash/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/prost-build-0.9.0/src/lib.rs /Users/ash/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/prost-build-0.9.0/src/ast.rs /Users/ash/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/prost-build-0.9.0/src/code_generator.rs /Users/ash/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/prost-build-0.9.0/src/extern_paths.rs /Users/ash/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/prost-build-0.9.0/src/ident.rs /Users/ash/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/prost-build-0.9.0/src/message_graph.rs /Users/ash/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/prost-build-0.9.0/src/path.rs
+
+/Users/ash/intent-marketplace/hello-near/target/debug/deps/libprost_build-dd4dc78987429921.rlib: /Users/ash/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/prost-build-0.9.0/src/lib.rs /Users/ash/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/prost-build-0.9.0/src/ast.rs /Users/ash/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/prost-build-0.9.0/src/code_generator.rs /Users/ash/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/prost-build-0.9.0/src/extern_paths.rs /Users/ash/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/prost-build-0.9.0/src/ident.rs /Users/ash/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/prost-build-0.9.0/src/message_graph.rs /Users/ash/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/prost-build-0.9.0/src/path.rs
+
+/Users/ash/intent-marketplace/hello-near/target/debug/deps/prost_build-dd4dc78987429921.d: /Users/ash/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/prost-build-0.9.0/src/lib.rs /Users/ash/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/prost-build-0.9.0/src/ast.rs /Users/ash/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/prost-build-0.9.0/src/code_generator.rs /Users/ash/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/prost-build-0.9.0/src/extern_paths.rs /Users/ash/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/prost-build-0.9.0/src/ident.rs /Users/ash/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/prost-build-0.9.0/src/message_graph.rs /Users/ash/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/prost-build-0.9.0/src/path.rs
+
+/Users/ash/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/prost-build-0.9.0/src/lib.rs:
+/Users/ash/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/prost-build-0.9.0/src/ast.rs:
+/Users/ash/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/prost-build-0.9.0/src/code_generator.rs:
+/Users/ash/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/prost-build-0.9.0/src/extern_paths.rs:
+/Users/ash/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/prost-build-0.9.0/src/ident.rs:
+/Users/ash/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/prost-build-0.9.0/src/message_graph.rs:
+/Users/ash/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/prost-build-0.9.0/src/path.rs:
+
+# env-dep:PROTOC=/Users/ash/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/prost-build-0.9.0/third-party/protobuf/protoc-osx-aarch64
+# env-dep:PROTOC_INCLUDE=/Users/ash/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/prost-build-0.9.0/third-party/protobuf/include

@@ -1,0 +1,33 @@
+{
+  "system": "intent-based-prediction-market",
+  "version": "1.0.0", 
+  "build_time": "2025-08-28T04:53:05Z",
+  "architecture": "polymarket-ctf-near-intent",
+  "contracts": {
+    "ctf": {
+      "name": "ConditionalTokenFramework",
+      "description": "Polymarket-style CTF for position management",
+      "wasm": "res/ctf.wasm",
+      "dependencies": []
+    },
+    "resolver": {
+      "name": "MarketResolver", 
+      "description": "Manual market resolution with dispute mechanism",
+      "wasm": "res/resolver.wasm",
+      "dependencies": ["ctf"]
+    },
+    "verifier": {
+      "name": "PredictionVerifier",
+      "description": "Intent validation and cross-chain bridge",
+      "wasm": "res/verifier.wasm", 
+      "dependencies": ["ctf", "resolver"]
+    },
+    "solver": {
+      "name": "PredictionSolver",
+      "description": "Intent execution and CTF integration",
+      "wasm": "res/solver.wasm",
+      "dependencies": ["ctf", "verifier"]
+    }
+  },
+  "deployment_order": ["ctf", "resolver", "verifier", "solver"]
+}

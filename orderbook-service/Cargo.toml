@@ -1,0 +1,64 @@
+[package]
+name = "orderbook-service"
+version = "0.1.0"
+edition = "2021"
+authors = ["Prediction Marketplace Team"]
+description = "Off-chain orderbook service for intent-based prediction marketplace"
+
+[dependencies]
+# Web framework
+tokio = { version = "1.0", features = ["full"] }
+axum = { version = "0.7", features = ["ws"] }
+tower = "0.4"
+tower-http = { version = "0.5", features = ["cors"] }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Database
+sqlx = { version = "0.7", features = ["runtime-tokio-rustls", "postgres", "sqlite", "chrono", "uuid"] }
+
+# NEAR integration
+near-jsonrpc-client = "0.6"
+near-primitives = "0.17"
+near-crypto = "0.17"
+
+# Utilities
+uuid = { version = "1.0", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+tracing = "0.1"
+tracing-subscriber = "0.3"
+anyhow = "1.0"
+thiserror = "1.0"
+rand = "0.8"
+
+# Redis for caching
+redis = { version = "0.24", features = ["tokio-comp"] }
+
+# WebSocket for real-time updates
+tokio-tungstenite = "0.21"
+futures-util = "0.3"
+
+[dev-dependencies]
+tokio-test = "0.4"
+
+[[test]]
+name = "performance_tests"
+path = "tests/performance_tests.rs"
+
+[[test]]
+name = "concurrency_tests"
+path = "tests/concurrency_tests.rs"
+
+[[test]]
+name = "settlement_tests"
+path = "tests/settlement_tests.rs"
+
+[[test]]
+name = "integration_tests"
+path = "tests/integration_tests.rs"
+
+[[test]]
+name = "solver_integration_tests"
+path = "tests/solver_integration_tests.rs"

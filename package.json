@@ -1,0 +1,33 @@
+{
+  "name": "prediction-marketplace-tests",
+  "version": "1.0.0",
+  "description": "JavaScript integration tests for NEAR prediction marketplace",
+  "main": "tests/integration-tests.js",
+  "scripts": {
+    "test:js": "node tests/integration-tests.js",
+    "test:integration": "npm run build:contract && npm run test:js",
+    "build:contract": "cargo near build",
+    "test:unit": "cargo test --lib",
+    "test:e2e": "cargo test --test test_e2e",
+    "test:integration-rust": "cargo test --test test_integration", 
+    "test:performance": "cargo test --test test_performance",
+    "test:competition": "cargo test --test test_solver_competition",
+    "test:all": "npm run test:unit && npm run test:integration-rust && npm run test:e2e && npm run test:performance && npm run test:competition"
+  },
+  "dependencies": {
+    "near-api-js": "^4.0.3",
+    "axios": "^1.6.0"
+  },
+  "devDependencies": {
+    "jest": "^29.0.0"
+  },
+  "keywords": [
+    "near",
+    "blockchain", 
+    "prediction-markets",
+    "intents",
+    "smart-contracts"
+  ],
+  "author": "Prediction Marketplace Team",
+  "license": "MIT"
+}

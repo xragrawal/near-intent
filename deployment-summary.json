@@ -1,0 +1,51 @@
+{
+  "network": "testnet",
+  "deployedAt": "2024-08-24T10:45:00Z",
+  "masterAccount": "ashpk20.testnet",
+  "note": "USDC addresses sourced from usdc-addresses.json (official Circle contracts)",
+  "contracts": {
+    "verifier": "verifier.ashpk20.testnet",
+    "solver": "solver.ashpk20.testnet", 
+    "ctf": "ctf3.ashpk20.testnet",
+    "resolver": "resolver.ashpk20.testnet",
+    "usdcContract": "3e2210e1184b45b64c8a434c0a7e7b23cc04ea7eb7a6c3c32520d03d4afcb8af"
+  },
+  "registration": {
+    "solverRegistered": true,
+    "solverAccount": "solver.ashpk20.testnet",
+    "registrationTxId": "HbhJ2JU1unDNPjgKTMWH4jFNYvCbkgdW3n4cNDAPKM2"
+  },
+  "configuration": {
+    "minBetAmount": "1000000",
+    "maxBetAmount": "1000000000000",
+    "platformFeeBps": 100,
+    "solverFeeBps": 50,
+    "disputePeriod": 86400000000000,
+    "disputeBond": "1000000000000000000000000"
+  },
+  "deployment": {
+    "status": "completed",
+    "contractsDeployed": 4,
+    "totalWasmSize": "784KB",
+    "deploymentCost": "~8 NEAR",
+    "txIds": {
+      "verifier": "2d5S4LT8Xf7HdUK5AFuwB63e4fAq2dKoSRm5fZcJK5vW",
+      "solver": "DB4HqGHxUDrD6iuQp9QgMKVjd3SW3z7moitSu8ChfJe",
+      "ctf": "BMMGKnQxErjqFGD2bGYez7uGJS1GgLJg5KcHAcqfvQ3b",
+      "resolver": "AhvKKYRh469WRvNqUwauAK2EyRrWVJME5dev1E66UVyF"
+    }
+  },
+  "features": {
+    "bridgeIntegration": true,
+    "orderbook": true,
+    "marketResolution": true,
+    "crossChain": true,
+    "usdc": true
+  },
+  "explorer_links": {
+    "verifier": "https://explorer.testnet.near.org/accounts/verifier.ashpk20.testnet",
+    "solver": "https://explorer.testnet.near.org/accounts/solver.ashpk20.testnet", 
+    "ctf": "https://explorer.testnet.near.org/accounts/ctf.ashpk20.testnet",
+    "resolver": "https://explorer.testnet.near.org/accounts/resolver.ashpk20.testnet"
+  }
+}

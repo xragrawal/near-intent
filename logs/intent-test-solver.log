@@ -1,0 +1,412 @@
+🔍 Checking solver registration...
+Function execution return value (printed to stdout):
+
+
+Here is your console command if you need to script it or re-run:
+    [33mnear contract call-function as-read-only verifier.ashpk20.testnet is_solver_registered json-args '{"solver": "solver.ashpk20.testnet"}' network-config testnet now[39m
+
+✅ Solver is properly registered
+🤖 Starting NEAR Intent Solver Daemon
+=====================================
+Network: testnet
+Verifier: verifier.ashpk20.testnet
+Solver: solver.ashpk20.testnet
+Account: ashpk20.testnet
+
+✅ Solver daemon started successfully
+⏳ Monitoring for intents...
+Function execution return value (printed to stdout):
+
+
+Here is your console command if you need to script it or re-run:
+    [33mnear contract call-function as-read-only verifier.ashpk20.testnet get_verified_intents json-args {} network-config testnet now[39m
+
+🔍 Raw NEAR CLI output:
+[
+  {
+    "amount": "10000000",
+    "cross_chain": null,
+    "deadline": 1756068349000000000,
+    "intent_id": "test_intent_1756064749",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  }
+]
+
+🔍 Extracted JSON string:
+[
+  {
+    "amount": "10000000",
+    "cross_chain": null,
+    "deadline": 1756068349000000000,
+    "intent_id": "test_intent_1756064749",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  }
+]
+🔍 Converted JSON string:
+[
+  {
+    "amount": "10000000",
+    "cross_chain": null,
+    "deadline": 1756068349000000000,
+    "intent_id": "test_intent_1756064749",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  }
+]
+🎯 New intent detected: test_intent_1756064749
+   Market: market_1756064255487649923_ashpk20.testnet
+   Type: BuyShares
+   Amount: 10000000
+⚙️  Processing intent test_intent_1756064749...
+❌ Cannot process intent: orderbook offline, adding to failed intents
+Function execution return value (printed to stdout):
+
+
+Here is your console command if you need to script it or re-run:
+    [33mnear contract call-function as-read-only verifier.ashpk20.testnet get_verified_intents json-args {} network-config testnet now[39m
+
+🔍 Raw NEAR CLI output:
+[
+  {
+    "amount": "10000000",
+    "cross_chain": null,
+    "deadline": 1756068349000000000,
+    "intent_id": "test_intent_1756064749",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  }
+]
+
+🔍 Extracted JSON string:
+[
+  {
+    "amount": "10000000",
+    "cross_chain": null,
+    "deadline": 1756068349000000000,
+    "intent_id": "test_intent_1756064749",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  }
+]
+🔍 Converted JSON string:
+[
+  {
+    "amount": "10000000",
+    "cross_chain": null,
+    "deadline": 1756068349000000000,
+    "intent_id": "test_intent_1756064749",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  }
+]
+Function execution return value (printed to stdout):
+
+
+Here is your console command if you need to script it or re-run:
+    [33mnear contract call-function as-read-only verifier.ashpk20.testnet get_verified_intents json-args {} network-config testnet now[39m
+
+🔍 Raw NEAR CLI output:
+[
+  {
+    "amount": "10000000",
+    "cross_chain": null,
+    "deadline": 1756068349000000000,
+    "intent_id": "test_intent_1756064749",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  }
+]
+
+🔍 Extracted JSON string:
+[
+  {
+    "amount": "10000000",
+    "cross_chain": null,
+    "deadline": 1756068349000000000,
+    "intent_id": "test_intent_1756064749",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  }
+]
+🔍 Converted JSON string:
+[
+  {
+    "amount": "10000000",
+    "cross_chain": null,
+    "deadline": 1756068349000000000,
+    "intent_id": "test_intent_1756064749",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  }
+]
+Function execution return value (printed to stdout):
+
+
+Here is your console command if you need to script it or re-run:
+    [33mnear contract call-function as-read-only verifier.ashpk20.testnet get_verified_intents json-args {} network-config testnet now[39m
+
+🔍 Raw NEAR CLI output:
+[
+  {
+    "amount": "10000000",
+    "cross_chain": null,
+    "deadline": 1756068349000000000,
+    "intent_id": "test_intent_1756064749",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  }
+]
+
+🔍 Extracted JSON string:
+[
+  {
+    "amount": "10000000",
+    "cross_chain": null,
+    "deadline": 1756068349000000000,
+    "intent_id": "test_intent_1756064749",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  }
+]
+🔍 Converted JSON string:
+[
+  {
+    "amount": "10000000",
+    "cross_chain": null,
+    "deadline": 1756068349000000000,
+    "intent_id": "test_intent_1756064749",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  }
+]
+Function execution return value (printed to stdout):
+
+
+Here is your console command if you need to script it or re-run:
+    [33mnear contract call-function as-read-only verifier.ashpk20.testnet get_verified_intents json-args {} network-config testnet now[39m
+
+🔍 Raw NEAR CLI output:
+[
+  {
+    "amount": "10000000",
+    "cross_chain": null,
+    "deadline": 1756068349000000000,
+    "intent_id": "test_intent_1756064749",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  }
+]
+
+🔍 Extracted JSON string:
+[
+  {
+    "amount": "10000000",
+    "cross_chain": null,
+    "deadline": 1756068349000000000,
+    "intent_id": "test_intent_1756064749",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  }
+]
+🔍 Converted JSON string:
+[
+  {
+    "amount": "10000000",
+    "cross_chain": null,
+    "deadline": 1756068349000000000,
+    "intent_id": "test_intent_1756064749",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  }
+]
+Function execution return value (printed to stdout):
+
+
+Here is your console command if you need to script it or re-run:
+    [33mnear contract call-function as-read-only verifier.ashpk20.testnet get_verified_intents json-args {} network-config testnet now[39m
+
+🔍 Raw NEAR CLI output:
+[
+  {
+    "amount": "10000000",
+    "cross_chain": null,
+    "deadline": 1756068349000000000,
+    "intent_id": "test_intent_1756064749",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  }
+]
+
+🔍 Extracted JSON string:
+[
+  {
+    "amount": "10000000",
+    "cross_chain": null,
+    "deadline": 1756068349000000000,
+    "intent_id": "test_intent_1756064749",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  }
+]
+🔍 Converted JSON string:
+[
+  {
+    "amount": "10000000",
+    "cross_chain": null,
+    "deadline": 1756068349000000000,
+    "intent_id": "test_intent_1756064749",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  }
+]
+Function execution return value (printed to stdout):
+
+
+Here is your console command if you need to script it or re-run:
+    [33mnear contract call-function as-read-only verifier.ashpk20.testnet get_verified_intents json-args {} network-config testnet now[39m
+
+🔍 Raw NEAR CLI output:
+[
+  {
+    "amount": "10000000",
+    "cross_chain": null,
+    "deadline": 1756068349000000000,
+    "intent_id": "test_intent_1756064749",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  }
+]
+
+🔍 Extracted JSON string:
+[
+  {
+    "amount": "10000000",
+    "cross_chain": null,
+    "deadline": 1756068349000000000,
+    "intent_id": "test_intent_1756064749",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  }
+]
+🔍 Converted JSON string:
+[
+  {
+    "amount": "10000000",
+    "cross_chain": null,
+    "deadline": 1756068349000000000,
+    "intent_id": "test_intent_1756064749",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  }
+]
+
+🛑 Received SIGTERM, shutting down gracefully...
+🛑 Stopping solver daemon...
+✅ Solver daemon stopped

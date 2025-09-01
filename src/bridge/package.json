@@ -1,0 +1,23 @@
+{
+  "name": "cross-chain-bridge-client",
+  "version": "1.0.0",
+  "description": "Off-chain bridge client for NEAR prediction marketplace using Omni-Bridge",
+  "main": "omni_bridge_client.js",
+  "type": "module",
+  "scripts": {
+    "install-deps": "npm install",
+    "test": "node test/bridge_client_test.js",
+    "demo": "node demo/bridge_demo.js"
+  },
+  "dependencies": {
+    "omni-bridge-sdk": "^1.0.0",
+    "ethers": "^5.7.0", 
+    "near-api-js": "^2.1.0"
+  },
+  "devDependencies": {
+    "dotenv": "^16.0.0"
+  },
+  "keywords": ["near", "bridge", "cross-chain", "prediction-market"],
+  "author": "Prediction Marketplace Team",
+  "license": "MIT"
+}

@@ -1,0 +1,1 @@
+/Users/ash/intent-marketplace/hello-near/contracts/ctf/target/wasm32-unknown-unknown/release/prediction_ctf.wasm: /Users/ash/intent-marketplace/hello-near/contracts/ctf/src/lib.rs /Users/ash/intent-marketplace/hello-near/contracts/ctf/target/near/prediction_ctf_abi.zst

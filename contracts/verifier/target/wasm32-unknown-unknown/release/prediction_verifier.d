@@ -1,0 +1,1 @@
+/Users/ash/intent-marketplace/hello-near/contracts/verifier/target/wasm32-unknown-unknown/release/prediction_verifier.wasm: /Users/ash/intent-marketplace/hello-near/contracts/verifier/src/lib.rs /Users/ash/intent-marketplace/hello-near/contracts/verifier/target/near/prediction_verifier_abi.zst

@@ -1,0 +1,1 @@
+/Users/ash/intent-marketplace/hello-near/contracts/solver/target/wasm32-unknown-unknown/release/prediction_solver.wasm: /Users/ash/intent-marketplace/hello-near/contracts/solver/src/lib.rs /Users/ash/intent-marketplace/hello-near/contracts/solver/target/near/prediction_solver_abi.zst

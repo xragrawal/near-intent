@@ -1,0 +1,777 @@
+{
+  "schema_version": "0.4.0",
+  "metadata": {
+    "name": "prediction-solver",
+    "version": "0.1.0",
+    "build": {
+      "compiler": "rustc 1.86.0",
+      "builder": "cargo-near cargo-near-build 0.7.2"
+    },
+    "wasm_hash": "GxmyPkCTycgk3DL3wDcX3s9Gdc9NRvb4utbwj71nVEJP"
+  },
+  "body": {
+    "functions": [
+      {
+        "name": "calculate_cross_chain_fees",
+        "doc": " Calculate total fees for cross-chain intent",
+        "kind": "view",
+        "params": {
+          "serialization_type": "json",
+          "args": [
+            {
+              "name": "amount",
+              "type_schema": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "result": {
+          "serialization_type": "json",
+          "type_schema": {
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "maxItems": 3,
+            "minItems": 3
+          }
+        }
+      },
+      {
+        "name": "cancel_order",
+        "kind": "call",
+        "params": {
+          "serialization_type": "json",
+          "args": [
+            {
+              "name": "order_id",
+              "type_schema": {
+                "type": "string"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "contract_source_metadata",
+        "kind": "view"
+      },
+      {
+        "name": "get_active_orders_count",
+        "kind": "view",
+        "result": {
+          "serialization_type": "json",
+          "type_schema": {
+            "type": "integer",
+            "format": "uint64",
+            "minimum": 0.0
+          }
+        }
+      },
+      {
+        "name": "get_bridge_fee_bps",
+        "kind": "view",
+        "result": {
+          "serialization_type": "json",
+          "type_schema": {
+            "type": "integer",
+            "format": "uint16",
+            "minimum": 0.0
+          }
+        }
+      },
+      {
+        "name": "get_monitor_contract",
+        "doc": " Get monitor contract",
+        "kind": "view",
+        "result": {
+          "serialization_type": "json",
+          "type_schema": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/AccountId"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "get_order",
+        "kind": "view",
+        "params": {
+          "serialization_type": "json",
+          "args": [
+            {
+              "name": "order_id",
+              "type_schema": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "result": {
+          "serialization_type": "json",
+          "type_schema": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/Order"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "get_processed_intents_count",
+        "kind": "view",
+        "result": {
+          "serialization_type": "json",
+          "type_schema": {
+            "type": "integer",
+            "format": "uint64",
+            "minimum": 0.0
+          }
+        }
+      },
+      {
+        "name": "get_user_orders",
+        "kind": "view",
+        "params": {
+          "serialization_type": "json",
+          "args": [
+            {
+              "name": "user",
+              "type_schema": {
+                "$ref": "#/definitions/AccountId"
+              }
+            }
+          ]
+        },
+        "result": {
+          "serialization_type": "json",
+          "type_schema": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/Order"
+            }
+          }
+        }
+      },
+      {
+        "name": "is_cross_chain_enabled",
+        "kind": "view",
+        "result": {
+          "serialization_type": "json",
+          "type_schema": {
+            "type": "boolean"
+          }
+        }
+      },
+      {
+        "name": "is_intent_processed",
+        "kind": "view",
+        "params": {
+          "serialization_type": "json",
+          "args": [
+            {
+              "name": "intent_id",
+              "type_schema": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "result": {
+          "serialization_type": "json",
+          "type_schema": {
+            "type": "boolean"
+          }
+        }
+      },
+      {
+        "name": "new",
+        "kind": "call",
+        "modifiers": [
+          "init"
+        ],
+        "params": {
+          "serialization_type": "json",
+          "args": [
+            {
+              "name": "owner_id",
+              "type_schema": {
+                "$ref": "#/definitions/AccountId"
+              }
+            },
+            {
+              "name": "verifier_contract",
+              "type_schema": {
+                "$ref": "#/definitions/AccountId"
+              }
+            },
+            {
+              "name": "ctf_contract",
+              "type_schema": {
+                "$ref": "#/definitions/AccountId"
+              }
+            },
+            {
+              "name": "usdc_contract",
+              "type_schema": {
+                "$ref": "#/definitions/AccountId"
+              }
+            },
+            {
+              "name": "orderbook_authority",
+              "type_schema": {
+                "$ref": "#/definitions/AccountId"
+              }
+            },
+            {
+              "name": "solver_fee_bps",
+              "type_schema": {
+                "type": "integer",
+                "format": "uint16",
+                "minimum": 0.0
+              }
+            },
+            {
+              "name": "min_order_size",
+              "type_schema": {
+                "type": "string"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "on_market_info_for_minting",
+        "kind": "call",
+        "modifiers": [
+          "private"
+        ],
+        "params": {
+          "serialization_type": "json",
+          "args": [
+            {
+              "name": "intent",
+              "type_schema": {
+                "$ref": "#/definitions/PredictionIntent"
+              }
+            }
+          ]
+        },
+        "callbacks": [
+          {
+            "serialization_type": "json",
+            "type_schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/Market"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        ],
+        "result": {
+          "serialization_type": "json",
+          "type_schema": {
+            "$ref": "#/definitions/Promise"
+          }
+        }
+      },
+      {
+        "name": "on_market_info_for_redemption",
+        "kind": "call",
+        "modifiers": [
+          "private"
+        ],
+        "params": {
+          "serialization_type": "json",
+          "args": [
+            {
+              "name": "intent",
+              "type_schema": {
+                "$ref": "#/definitions/PredictionIntent"
+              }
+            }
+          ]
+        },
+        "callbacks": [
+          {
+            "serialization_type": "json",
+            "type_schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/Market"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        ],
+        "result": {
+          "serialization_type": "json",
+          "type_schema": {
+            "$ref": "#/definitions/Promise"
+          }
+        }
+      },
+      {
+        "name": "set_monitor_contract",
+        "doc": " Configure cross-chain monitor",
+        "kind": "call",
+        "params": {
+          "serialization_type": "json",
+          "args": [
+            {
+              "name": "monitor_contract",
+              "type_schema": {
+                "$ref": "#/definitions/AccountId"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "solve_intent",
+        "kind": "call",
+        "params": {
+          "serialization_type": "json",
+          "args": [
+            {
+              "name": "intent",
+              "type_schema": {
+                "$ref": "#/definitions/PredictionIntent"
+              }
+            }
+          ]
+        },
+        "result": {
+          "serialization_type": "json",
+          "type_schema": {
+            "$ref": "#/definitions/ExecutionResult"
+          }
+        }
+      },
+      {
+        "name": "toggle_cross_chain",
+        "kind": "call",
+        "params": {
+          "serialization_type": "json",
+          "args": [
+            {
+              "name": "enabled",
+              "type_schema": {
+                "type": "boolean"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "update_bridge_fee",
+        "kind": "call",
+        "params": {
+          "serialization_type": "json",
+          "args": [
+            {
+              "name": "fee_bps",
+              "type_schema": {
+                "type": "integer",
+                "format": "uint16",
+                "minimum": 0.0
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "update_order_fill",
+        "kind": "call",
+        "params": {
+          "serialization_type": "json",
+          "args": [
+            {
+              "name": "order_id",
+              "type_schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "filled_amount",
+              "type_schema": {
+                "type": "string"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "update_orderbook_authority",
+        "kind": "call",
+        "params": {
+          "serialization_type": "json",
+          "args": [
+            {
+              "name": "new_authority",
+              "type_schema": {
+                "$ref": "#/definitions/AccountId"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "update_solver_fee",
+        "kind": "call",
+        "params": {
+          "serialization_type": "json",
+          "args": [
+            {
+              "name": "fee_bps",
+              "type_schema": {
+                "type": "integer",
+                "format": "uint16",
+                "minimum": 0.0
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "root_schema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "String",
+      "type": "string",
+      "definitions": {
+        "AccountId": {
+          "description": "NEAR Account Identifier.\n\nThis is a unique, syntactically valid, human-readable account identifier on the NEAR network.\n\n[See the crate-level docs for information about validation.](index.html#account-id-rules)\n\nAlso see [Error kind precedence](AccountId#error-kind-precedence).\n\n## Examples\n\n``` use near_account_id::AccountId;\n\nlet alice: AccountId = \"alice.near\".parse().unwrap();\n\nassert!(\"ƒelicia.near\".parse::<AccountId>().is_err()); // (ƒ is not f) ```",
+          "type": "string"
+        },
+        "CrossChainParams": {
+          "type": "object",
+          "required": [
+            "bridge_min_amount",
+            "return_to_source",
+            "source_chain_id",
+            "source_token",
+            "source_user"
+          ],
+          "properties": {
+            "bridge_min_amount": {
+              "type": "string"
+            },
+            "return_to_source": {
+              "type": "boolean"
+            },
+            "source_chain_id": {
+              "type": "integer",
+              "format": "uint64",
+              "minimum": 0.0
+            },
+            "source_token": {
+              "type": "string"
+            },
+            "source_user": {
+              "type": "string"
+            }
+          }
+        },
+        "ExecutionResult": {
+          "type": "object",
+          "required": [
+            "execution_details",
+            "fee_amount",
+            "intent_id",
+            "output_amount",
+            "success"
+          ],
+          "properties": {
+            "execution_details": {
+              "type": "string"
+            },
+            "fee_amount": {
+              "type": "string"
+            },
+            "intent_id": {
+              "type": "string"
+            },
+            "output_amount": {
+              "type": "string"
+            },
+            "success": {
+              "type": "boolean"
+            }
+          }
+        },
+        "IntentType": {
+          "type": "string",
+          "enum": [
+            "BuyShares",
+            "SellShares",
+            "MintComplete",
+            "RedeemWinning"
+          ]
+        },
+        "Market": {
+          "type": "object",
+          "required": [
+            "category",
+            "condition_id",
+            "created_at",
+            "creator",
+            "description",
+            "end_time",
+            "is_active",
+            "is_resolved",
+            "market_id",
+            "resolution_time",
+            "resolver",
+            "title",
+            "total_volume"
+          ],
+          "properties": {
+            "category": {
+              "type": "string"
+            },
+            "condition_id": {
+              "type": "string"
+            },
+            "created_at": {
+              "type": "integer",
+              "format": "uint64",
+              "minimum": 0.0
+            },
+            "creator": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "end_time": {
+              "type": "integer",
+              "format": "uint64",
+              "minimum": 0.0
+            },
+            "is_active": {
+              "type": "boolean"
+            },
+            "is_resolved": {
+              "type": "boolean"
+            },
+            "market_id": {
+              "type": "string"
+            },
+            "resolution_time": {
+              "type": "integer",
+              "format": "uint64",
+              "minimum": 0.0
+            },
+            "resolver": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "total_volume": {
+              "type": "string"
+            },
+            "winning_outcome": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "uint8",
+              "minimum": 0.0
+            }
+          }
+        },
+        "Order": {
+          "type": "object",
+          "required": [
+            "amount",
+            "condition_id",
+            "created_at",
+            "expires_at",
+            "filled_amount",
+            "intent_id",
+            "market_id",
+            "order_id",
+            "order_type",
+            "outcome",
+            "price",
+            "side",
+            "status",
+            "user"
+          ],
+          "properties": {
+            "amount": {
+              "type": "string"
+            },
+            "condition_id": {
+              "type": "string"
+            },
+            "created_at": {
+              "type": "integer",
+              "format": "uint64",
+              "minimum": 0.0
+            },
+            "expires_at": {
+              "type": "integer",
+              "format": "uint64",
+              "minimum": 0.0
+            },
+            "filled_amount": {
+              "type": "string"
+            },
+            "intent_id": {
+              "type": "string"
+            },
+            "market_id": {
+              "type": "string"
+            },
+            "order_id": {
+              "type": "string"
+            },
+            "order_type": {
+              "$ref": "#/definitions/OrderType"
+            },
+            "outcome": {
+              "type": "integer",
+              "format": "uint8",
+              "minimum": 0.0
+            },
+            "price": {
+              "type": "integer",
+              "format": "uint64",
+              "minimum": 0.0
+            },
+            "side": {
+              "$ref": "#/definitions/OrderSide"
+            },
+            "status": {
+              "$ref": "#/definitions/OrderStatus"
+            },
+            "user": {
+              "type": "string"
+            }
+          }
+        },
+        "OrderSide": {
+          "type": "string",
+          "enum": [
+            "Buy",
+            "Sell"
+          ]
+        },
+        "OrderStatus": {
+          "type": "string",
+          "enum": [
+            "Pending",
+            "PartiallyFilled",
+            "Filled",
+            "Cancelled",
+            "Expired"
+          ]
+        },
+        "OrderType": {
+          "type": "string",
+          "enum": [
+            "Market",
+            "Limit"
+          ]
+        },
+        "PredictionIntent": {
+          "type": "object",
+          "required": [
+            "amount",
+            "deadline",
+            "intent_id",
+            "intent_type",
+            "market_id",
+            "order_type",
+            "outcome",
+            "user"
+          ],
+          "properties": {
+            "amount": {
+              "type": "string"
+            },
+            "cross_chain": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/CrossChainParams"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "deadline": {
+              "type": "integer",
+              "format": "uint64",
+              "minimum": 0.0
+            },
+            "intent_id": {
+              "type": "string"
+            },
+            "intent_type": {
+              "$ref": "#/definitions/IntentType"
+            },
+            "market_id": {
+              "type": "string"
+            },
+            "max_price": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "uint16",
+              "minimum": 0.0
+            },
+            "min_price": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "uint16",
+              "minimum": 0.0
+            },
+            "order_type": {
+              "$ref": "#/definitions/OrderType"
+            },
+            "outcome": {
+              "type": "integer",
+              "format": "uint8",
+              "minimum": 0.0
+            },
+            "user": {
+              "type": "string"
+            }
+          }
+        },
+        "Promise": true
+      }
+    }
+  }
+}

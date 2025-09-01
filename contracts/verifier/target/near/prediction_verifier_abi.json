@@ -1,0 +1,1311 @@
+{
+  "schema_version": "0.4.0",
+  "metadata": {
+    "name": "prediction-verifier",
+    "version": "0.1.0",
+    "build": {
+      "compiler": "rustc 1.86.0",
+      "builder": "cargo-near cargo-near-build 0.7.2"
+    },
+    "wasm_hash": "ChQ7E5LTTG366eF89pJNqwyFBJVAiVcd5ejCR38fL8wo"
+  },
+  "body": {
+    "functions": [
+      {
+        "name": "batch_verify_and_solve",
+        "doc": " Batch verify and solve multiple intents (for Smart Wallet SDK)",
+        "kind": "call",
+        "params": {
+          "serialization_type": "json",
+          "args": [
+            {
+              "name": "intents",
+              "type_schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/definitions/PredictionIntent"
+                }
+              }
+            },
+            {
+              "name": "solver_account",
+              "type_schema": {
+                "$ref": "#/definitions/AccountId"
+              }
+            }
+          ]
+        },
+        "result": {
+          "serialization_type": "json",
+          "type_schema": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/Promise"
+            }
+          }
+        }
+      },
+      {
+        "name": "configure_bridge",
+        "doc": " Configure bridge for JavaScript relayer",
+        "kind": "call",
+        "params": {
+          "serialization_type": "json",
+          "args": [
+            {
+              "name": "bridge_contract",
+              "type_schema": {
+                "$ref": "#/definitions/AccountId"
+              }
+            },
+            {
+              "name": "supported_chains",
+              "type_schema": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "format": "uint64",
+                  "minimum": 0.0
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "contract_source_metadata",
+        "kind": "view"
+      },
+      {
+        "name": "create_market",
+        "kind": "call",
+        "params": {
+          "serialization_type": "json",
+          "args": [
+            {
+              "name": "title",
+              "type_schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "description",
+              "type_schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "end_time",
+              "type_schema": {
+                "type": "integer",
+                "format": "uint64",
+                "minimum": 0.0
+              }
+            },
+            {
+              "name": "resolution_time",
+              "type_schema": {
+                "type": "integer",
+                "format": "uint64",
+                "minimum": 0.0
+              }
+            },
+            {
+              "name": "category",
+              "type_schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "resolver",
+              "type_schema": {
+                "$ref": "#/definitions/AccountId"
+              }
+            }
+          ]
+        },
+        "result": {
+          "serialization_type": "json",
+          "type_schema": {
+            "$ref": "#/definitions/Promise"
+          }
+        }
+      },
+      {
+        "name": "emergency_pause_bridge",
+        "doc": " Emergency pause bridge (admin only)",
+        "kind": "call",
+        "params": {
+          "serialization_type": "json",
+          "args": [
+            {
+              "name": "pause",
+              "type_schema": {
+                "type": "boolean"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "get_bridge_security_config",
+        "doc": " Get bridge security configuration",
+        "kind": "view",
+        "result": {
+          "serialization_type": "json",
+          "type_schema": {
+            "$ref": "#/definitions/BridgeSecurityConfig"
+          }
+        }
+      },
+      {
+        "name": "get_bridge_stats",
+        "doc": " Get bridge statistics",
+        "kind": "view",
+        "result": {
+          "serialization_type": "json",
+          "type_schema": {
+            "$ref": "#/definitions/BridgeStats"
+          }
+        }
+      },
+      {
+        "name": "get_execution_result",
+        "kind": "view",
+        "params": {
+          "serialization_type": "json",
+          "args": [
+            {
+              "name": "intent_id",
+              "type_schema": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "result": {
+          "serialization_type": "json",
+          "type_schema": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/ExecutionResult"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "get_market",
+        "kind": "view",
+        "params": {
+          "serialization_type": "json",
+          "args": [
+            {
+              "name": "market_id",
+              "type_schema": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "result": {
+          "serialization_type": "json",
+          "type_schema": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/Market"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "get_markets",
+        "kind": "view",
+        "params": {
+          "serialization_type": "json",
+          "args": [
+            {
+              "name": "category",
+              "type_schema": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            {
+              "name": "is_active",
+              "type_schema": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              }
+            }
+          ]
+        },
+        "result": {
+          "serialization_type": "json",
+          "type_schema": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/Market"
+            }
+          }
+        }
+      },
+      {
+        "name": "get_markets_count",
+        "kind": "view",
+        "result": {
+          "serialization_type": "json",
+          "type_schema": {
+            "type": "integer",
+            "format": "uint64",
+            "minimum": 0.0
+          }
+        }
+      },
+      {
+        "name": "get_pending_bridge_requests",
+        "doc": " Get pending bridge requests for relayer to process",
+        "kind": "view",
+        "result": {
+          "serialization_type": "json",
+          "type_schema": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/BridgeRequest"
+            }
+          }
+        }
+      },
+      {
+        "name": "get_pending_intents",
+        "kind": "view",
+        "result": {
+          "serialization_type": "json",
+          "type_schema": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "get_platform_config",
+        "doc": " Get platform configuration including bridge status",
+        "kind": "view",
+        "result": {
+          "serialization_type": "json",
+          "type_schema": {
+            "$ref": "#/definitions/PlatformConfig"
+          }
+        }
+      },
+      {
+        "name": "get_platform_config_summary",
+        "doc": " Get platform configuration summary (simplified version)",
+        "kind": "view",
+        "result": {
+          "serialization_type": "json",
+          "type_schema": {
+            "type": "array",
+            "items": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer",
+                "format": "uint16",
+                "minimum": 0.0
+              }
+            ],
+            "maxItems": 3,
+            "minItems": 3
+          }
+        }
+      },
+      {
+        "name": "get_registered_solvers",
+        "kind": "view",
+        "result": {
+          "serialization_type": "json",
+          "type_schema": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/AccountId"
+            }
+          }
+        }
+      },
+      {
+        "name": "get_verified_intent",
+        "doc": " Get a specific verified intent by ID",
+        "kind": "view",
+        "params": {
+          "serialization_type": "json",
+          "args": [
+            {
+              "name": "intent_id",
+              "type_schema": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "result": {
+          "serialization_type": "json",
+          "type_schema": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/PredictionIntent"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "name": "get_verified_intent_ids",
+        "doc": " Get list of verified intent IDs for solver processing",
+        "kind": "view",
+        "result": {
+          "serialization_type": "json",
+          "type_schema": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "get_verified_intents",
+        "doc": " Get list of verified intents for solver processing (simplified)",
+        "kind": "view",
+        "result": {
+          "serialization_type": "json",
+          "type_schema": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/PredictionIntent"
+            }
+          }
+        }
+      },
+      {
+        "name": "get_verified_intents_count",
+        "kind": "view",
+        "result": {
+          "serialization_type": "json",
+          "type_schema": {
+            "type": "integer",
+            "format": "uint64",
+            "minimum": 0.0
+          }
+        }
+      },
+      {
+        "name": "get_verified_tx_count",
+        "doc": " Get verified transaction count",
+        "kind": "view",
+        "result": {
+          "serialization_type": "json",
+          "type_schema": {
+            "type": "integer",
+            "format": "uint64",
+            "minimum": 0.0
+          }
+        }
+      },
+      {
+        "name": "is_bridge_paused",
+        "doc": " Check if bridge is paused",
+        "kind": "view",
+        "result": {
+          "serialization_type": "json",
+          "type_schema": {
+            "type": "boolean"
+          }
+        }
+      },
+      {
+        "name": "is_intent_pending",
+        "kind": "view",
+        "params": {
+          "serialization_type": "json",
+          "args": [
+            {
+              "name": "intent_id",
+              "type_schema": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "result": {
+          "serialization_type": "json",
+          "type_schema": {
+            "type": "boolean"
+          }
+        }
+      },
+      {
+        "name": "is_intent_verified",
+        "kind": "view",
+        "params": {
+          "serialization_type": "json",
+          "args": [
+            {
+              "name": "intent_id",
+              "type_schema": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "result": {
+          "serialization_type": "json",
+          "type_schema": {
+            "type": "boolean"
+          }
+        }
+      },
+      {
+        "name": "is_solver_registered",
+        "kind": "view",
+        "params": {
+          "serialization_type": "json",
+          "args": [
+            {
+              "name": "solver",
+              "type_schema": {
+                "$ref": "#/definitions/AccountId"
+              }
+            }
+          ]
+        },
+        "result": {
+          "serialization_type": "json",
+          "type_schema": {
+            "type": "boolean"
+          }
+        }
+      },
+      {
+        "name": "is_tx_verified",
+        "kind": "view",
+        "params": {
+          "serialization_type": "json",
+          "args": [
+            {
+              "name": "tx_hash",
+              "type_schema": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "result": {
+          "serialization_type": "json",
+          "type_schema": {
+            "type": "boolean"
+          }
+        }
+      },
+      {
+        "name": "new",
+        "kind": "call",
+        "modifiers": [
+          "init"
+        ],
+        "params": {
+          "serialization_type": "json",
+          "args": [
+            {
+              "name": "owner_id",
+              "type_schema": {
+                "$ref": "#/definitions/AccountId"
+              }
+            },
+            {
+              "name": "ctf_contract",
+              "type_schema": {
+                "$ref": "#/definitions/AccountId"
+              }
+            },
+            {
+              "name": "resolver_contract",
+              "type_schema": {
+                "$ref": "#/definitions/AccountId"
+              }
+            },
+            {
+              "name": "min_bet_amount",
+              "type_schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "max_bet_amount",
+              "type_schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "platform_fee_bps",
+              "type_schema": {
+                "type": "integer",
+                "format": "uint16",
+                "minimum": 0.0
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "on_condition_prepared",
+        "kind": "call",
+        "modifiers": [
+          "private"
+        ],
+        "params": {
+          "serialization_type": "json",
+          "args": [
+            {
+              "name": "market_id",
+              "type_schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "title",
+              "type_schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "description",
+              "type_schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "creator",
+              "type_schema": {
+                "$ref": "#/definitions/AccountId"
+              }
+            },
+            {
+              "name": "end_time",
+              "type_schema": {
+                "type": "integer",
+                "format": "uint64",
+                "minimum": 0.0
+              }
+            },
+            {
+              "name": "resolution_time",
+              "type_schema": {
+                "type": "integer",
+                "format": "uint64",
+                "minimum": 0.0
+              }
+            },
+            {
+              "name": "category",
+              "type_schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "resolver",
+              "type_schema": {
+                "$ref": "#/definitions/AccountId"
+              }
+            }
+          ]
+        },
+        "result": {
+          "serialization_type": "json",
+          "type_schema": {
+            "type": "string"
+          }
+        }
+      },
+      {
+        "name": "on_intent_solved",
+        "kind": "call",
+        "modifiers": [
+          "private"
+        ],
+        "params": {
+          "serialization_type": "json",
+          "args": [
+            {
+              "name": "intent_id",
+              "type_schema": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "result": {
+          "serialization_type": "json",
+          "type_schema": {
+            "type": "boolean"
+          }
+        }
+      },
+      {
+        "name": "register_solver",
+        "kind": "call",
+        "params": {
+          "serialization_type": "json",
+          "args": [
+            {
+              "name": "solver",
+              "type_schema": {
+                "$ref": "#/definitions/AccountId"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "set_market_status",
+        "kind": "call",
+        "params": {
+          "serialization_type": "json",
+          "args": [
+            {
+              "name": "market_id",
+              "type_schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "is_active",
+              "type_schema": {
+                "type": "boolean"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "unregister_solver",
+        "kind": "call",
+        "params": {
+          "serialization_type": "json",
+          "args": [
+            {
+              "name": "solver",
+              "type_schema": {
+                "$ref": "#/definitions/AccountId"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "update_bet_limits",
+        "kind": "call",
+        "params": {
+          "serialization_type": "json",
+          "args": [
+            {
+              "name": "min_amount",
+              "type_schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "max_amount",
+              "type_schema": {
+                "type": "string"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "update_bridge_request_status",
+        "doc": " Update bridge request status from relayer",
+        "kind": "call",
+        "params": {
+          "serialization_type": "json",
+          "args": [
+            {
+              "name": "request_id",
+              "type_schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "status",
+              "type_schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "result",
+              "type_schema": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "update_bridge_security_config",
+        "doc": " Update bridge security configuration",
+        "kind": "call",
+        "params": {
+          "serialization_type": "json",
+          "args": [
+            {
+              "name": "config",
+              "type_schema": {
+                "$ref": "#/definitions/BridgeSecurityConfig"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "update_platform_fee",
+        "kind": "call",
+        "params": {
+          "serialization_type": "json",
+          "args": [
+            {
+              "name": "fee_bps",
+              "type_schema": {
+                "type": "integer",
+                "format": "uint16",
+                "minimum": 0.0
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "verify_and_solve",
+        "kind": "call",
+        "params": {
+          "serialization_type": "json",
+          "args": [
+            {
+              "name": "intent",
+              "type_schema": {
+                "$ref": "#/definitions/PredictionIntent"
+              }
+            },
+            {
+              "name": "solver_account",
+              "type_schema": {
+                "$ref": "#/definitions/AccountId"
+              }
+            }
+          ]
+        },
+        "result": {
+          "serialization_type": "json",
+          "type_schema": {
+            "$ref": "#/definitions/Promise"
+          }
+        }
+      },
+      {
+        "name": "verify_and_solve_cross_chain",
+        "doc": " New entry point for cross-chain intents",
+        "kind": "call",
+        "params": {
+          "serialization_type": "json",
+          "args": [
+            {
+              "name": "source_intent",
+              "type_schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "source_signature",
+              "type_schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "bridge_proof",
+              "type_schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "solver_account",
+              "type_schema": {
+                "$ref": "#/definitions/AccountId"
+              }
+            }
+          ]
+        },
+        "result": {
+          "serialization_type": "json",
+          "type_schema": {
+            "$ref": "#/definitions/Promise"
+          }
+        }
+      },
+      {
+        "name": "verify_intent",
+        "kind": "call",
+        "params": {
+          "serialization_type": "json",
+          "args": [
+            {
+              "name": "intent",
+              "type_schema": {
+                "$ref": "#/definitions/PredictionIntent"
+              }
+            }
+          ]
+        },
+        "result": {
+          "serialization_type": "json",
+          "type_schema": {
+            "type": "boolean"
+          }
+        }
+      }
+    ],
+    "root_schema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "String",
+      "type": "string",
+      "definitions": {
+        "AccountId": {
+          "description": "NEAR Account Identifier.\n\nThis is a unique, syntactically valid, human-readable account identifier on the NEAR network.\n\n[See the crate-level docs for information about validation.](index.html#account-id-rules)\n\nAlso see [Error kind precedence](AccountId#error-kind-precedence).\n\n## Examples\n\n``` use near_account_id::AccountId;\n\nlet alice: AccountId = \"alice.near\".parse().unwrap();\n\nassert!(\"ƒelicia.near\".parse::<AccountId>().is_err()); // (ƒ is not f) ```",
+          "type": "string"
+        },
+        "BridgeRequest": {
+          "type": "object",
+          "required": [
+            "amount",
+            "bridge_type",
+            "created_at",
+            "intent_id",
+            "request_id",
+            "status",
+            "token_address",
+            "user_address"
+          ],
+          "properties": {
+            "amount": {
+              "type": "string"
+            },
+            "bridge_type": {
+              "type": "string"
+            },
+            "created_at": {
+              "type": "integer",
+              "format": "uint64",
+              "minimum": 0.0
+            },
+            "intent_id": {
+              "type": "string"
+            },
+            "near_recipient": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "request_id": {
+              "type": "string"
+            },
+            "result": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "source_chain_id": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "uint64",
+              "minimum": 0.0
+            },
+            "status": {
+              "type": "string"
+            },
+            "target_chain_id": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "uint64",
+              "minimum": 0.0
+            },
+            "target_recipient": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "token_address": {
+              "type": "string"
+            },
+            "user_address": {
+              "type": "string"
+            }
+          }
+        },
+        "BridgeSecurityConfig": {
+          "description": "Security configuration for bridge operations",
+          "type": "object",
+          "required": [
+            "emergency_pause",
+            "enable_whitelist",
+            "max_daily_volume",
+            "max_single_transaction",
+            "required_confirmations",
+            "verification_timeout",
+            "whitelisted_tokens"
+          ],
+          "properties": {
+            "emergency_pause": {
+              "type": "boolean"
+            },
+            "enable_whitelist": {
+              "type": "boolean"
+            },
+            "max_daily_volume": {
+              "type": "string"
+            },
+            "max_single_transaction": {
+              "type": "string"
+            },
+            "required_confirmations": {
+              "type": "integer",
+              "format": "uint32",
+              "minimum": 0.0
+            },
+            "verification_timeout": {
+              "type": "integer",
+              "format": "uint64",
+              "minimum": 0.0
+            },
+            "whitelisted_tokens": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "BridgeStats": {
+          "description": "Bridge statistics for monitoring",
+          "type": "object",
+          "required": [
+            "bridge_configured",
+            "bridge_connector_configured",
+            "emergency_paused",
+            "max_daily_volume",
+            "max_single_transaction",
+            "required_confirmations",
+            "total_verified_transactions",
+            "whitelisted_token_count"
+          ],
+          "properties": {
+            "bridge_configured": {
+              "type": "boolean"
+            },
+            "bridge_connector_configured": {
+              "type": "boolean"
+            },
+            "emergency_paused": {
+              "type": "boolean"
+            },
+            "max_daily_volume": {
+              "type": "string"
+            },
+            "max_single_transaction": {
+              "type": "string"
+            },
+            "required_confirmations": {
+              "type": "integer",
+              "format": "uint32",
+              "minimum": 0.0
+            },
+            "total_verified_transactions": {
+              "type": "integer",
+              "format": "uint64",
+              "minimum": 0.0
+            },
+            "whitelisted_token_count": {
+              "type": "integer",
+              "format": "uint32",
+              "minimum": 0.0
+            }
+          }
+        },
+        "CrossChainParams": {
+          "type": "object",
+          "required": [
+            "bridge_min_amount",
+            "return_to_source",
+            "source_chain_id",
+            "source_token",
+            "source_user"
+          ],
+          "properties": {
+            "bridge_min_amount": {
+              "type": "string"
+            },
+            "return_to_source": {
+              "type": "boolean"
+            },
+            "source_chain_id": {
+              "type": "integer",
+              "format": "uint64",
+              "minimum": 0.0
+            },
+            "source_token": {
+              "type": "string"
+            },
+            "source_user": {
+              "type": "string"
+            }
+          }
+        },
+        "ExecutionResult": {
+          "type": "object",
+          "required": [
+            "execution_details",
+            "fee_amount",
+            "intent_id",
+            "success"
+          ],
+          "properties": {
+            "execution_details": {
+              "type": "string"
+            },
+            "fee_amount": {
+              "type": "string"
+            },
+            "intent_id": {
+              "type": "string"
+            },
+            "output_amount": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "success": {
+              "type": "boolean"
+            }
+          }
+        },
+        "IntentType": {
+          "type": "string",
+          "enum": [
+            "BuyShares",
+            "SellShares",
+            "MintComplete",
+            "RedeemWinning"
+          ]
+        },
+        "Market": {
+          "type": "object",
+          "required": [
+            "category",
+            "condition_id",
+            "creator",
+            "description",
+            "end_time",
+            "is_active",
+            "market_id",
+            "resolution_time",
+            "resolver",
+            "title"
+          ],
+          "properties": {
+            "category": {
+              "type": "string"
+            },
+            "condition_id": {
+              "type": "string"
+            },
+            "creator": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "end_time": {
+              "type": "integer",
+              "format": "uint64",
+              "minimum": 0.0
+            },
+            "is_active": {
+              "type": "boolean"
+            },
+            "market_id": {
+              "type": "string"
+            },
+            "resolution_time": {
+              "type": "integer",
+              "format": "uint64",
+              "minimum": 0.0
+            },
+            "resolver": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            }
+          }
+        },
+        "OrderType": {
+          "type": "string",
+          "enum": [
+            "Market",
+            "Limit"
+          ]
+        },
+        "PlatformConfig": {
+          "type": "object",
+          "required": [
+            "bridge_enabled",
+            "max_bet_amount",
+            "min_bet_amount",
+            "owner_id",
+            "platform_fee_bps",
+            "total_markets",
+            "total_verified_transactions"
+          ],
+          "properties": {
+            "bridge_enabled": {
+              "type": "boolean"
+            },
+            "max_bet_amount": {
+              "type": "string"
+            },
+            "min_bet_amount": {
+              "type": "string"
+            },
+            "owner_id": {
+              "type": "string"
+            },
+            "platform_fee_bps": {
+              "type": "integer",
+              "format": "uint16",
+              "minimum": 0.0
+            },
+            "total_markets": {
+              "type": "integer",
+              "format": "uint64",
+              "minimum": 0.0
+            },
+            "total_verified_transactions": {
+              "type": "integer",
+              "format": "uint64",
+              "minimum": 0.0
+            }
+          }
+        },
+        "PredictionIntent": {
+          "type": "object",
+          "required": [
+            "amount",
+            "deadline",
+            "intent_id",
+            "intent_type",
+            "market_id",
+            "order_type",
+            "outcome",
+            "user"
+          ],
+          "properties": {
+            "amount": {
+              "type": "string"
+            },
+            "cross_chain": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/CrossChainParams"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "deadline": {
+              "type": "integer",
+              "format": "uint64",
+              "minimum": 0.0
+            },
+            "intent_id": {
+              "type": "string"
+            },
+            "intent_type": {
+              "$ref": "#/definitions/IntentType"
+            },
+            "market_id": {
+              "type": "string"
+            },
+            "max_price": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "uint64",
+              "minimum": 0.0
+            },
+            "min_price": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "uint64",
+              "minimum": 0.0
+            },
+            "order_type": {
+              "$ref": "#/definitions/OrderType"
+            },
+            "outcome": {
+              "type": "integer",
+              "format": "uint8",
+              "minimum": 0.0
+            },
+            "user": {
+              "type": "string"
+            }
+          }
+        },
+        "Promise": true
+      }
+    }
+  }
+}

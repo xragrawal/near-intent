@@ -1,0 +1,980 @@
+🔍 Checking solver registration...
+Function execution return value (printed to stdout):
+
+
+Here is your console command if you need to script it or re-run:
+    [33mnear contract call-function as-read-only verifier.ashpk20.testnet is_solver_registered json-args '{"solver": "solver.ashpk20.testnet"}' network-config testnet now[39m
+
+✅ Solver is properly registered
+🤖 Starting NEAR Intent Solver Daemon
+=====================================
+Network: testnet
+Verifier: verifier.ashpk20.testnet
+Solver: solver.ashpk20.testnet
+Account: ashpk20.testnet
+
+✅ Solver daemon started successfully
+⏳ Monitoring for intents...
+Function execution return value (printed to stdout):
+
+
+Here is your console command if you need to script it or re-run:
+    [33mnear contract call-function as-read-only verifier.ashpk20.testnet get_verified_intents json-args {} network-config testnet now[39m
+
+🔍 Raw NEAR CLI output:
+[
+  {
+    "amount": "10000000",
+    "cross_chain": null,
+    "deadline": 1756068349000000000,
+    "intent_id": "test_intent_1756064749",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  },
+  {
+    "amount": "5000000",
+    "cross_chain": null,
+    "deadline": 1756152630000000000,
+    "intent_id": "simple_test_1756149030",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  },
+  {
+    "amount": "2000000",
+    "cross_chain": null,
+    "deadline": 1756152793000000000,
+    "intent_id": "complete_flow_test_1756149193",
+    "intent_type": "SellShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  }
+]
+
+🔍 Extracted JSON string:
+[
+  {
+    "amount": "10000000",
+    "cross_chain": null,
+    "deadline": 1756068349000000000,
+    "intent_id": "test_intent_1756064749",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  },
+  {
+    "amount": "5000000",
+    "cross_chain": null,
+    "deadline": 1756152630000000000,
+    "intent_id": "simple_test_1756149030",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  },
+  {
+    "amount": "2000000",
+    "cross_chain": null,
+    "deadline": 1756152793000000000,
+    "intent_id": "complete_flow_test_1756149193",
+    "intent_type": "SellShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  }
+]
+🔍 Converted JSON string:
+[
+  {
+    "amount": "10000000",
+    "cross_chain": null,
+    "deadline": 1756068349000000000,
+    "intent_id": "test_intent_1756064749",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  },
+  {
+    "amount": "5000000",
+    "cross_chain": null,
+    "deadline": 1756152630000000000,
+    "intent_id": "simple_test_1756149030",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  },
+  {
+    "amount": "2000000",
+    "cross_chain": null,
+    "deadline": 1756152793000000000,
+    "intent_id": "complete_flow_test_1756149193",
+    "intent_type": "SellShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  }
+]
+🎯 New intent detected: test_intent_1756064749
+   Market: market_1756064255487649923_ashpk20.testnet
+   Type: BuyShares
+   Amount: 10000000
+⚙️  Processing intent test_intent_1756064749...
+❌ Cannot process intent: orderbook offline, adding to failed intents
+🎯 New intent detected: simple_test_1756149030
+   Market: market_1756064255487649923_ashpk20.testnet
+   Type: BuyShares
+   Amount: 5000000
+⚙️  Processing intent simple_test_1756149030...
+❌ Cannot process intent: orderbook offline, adding to failed intents
+🎯 New intent detected: complete_flow_test_1756149193
+   Market: market_1756064255487649923_ashpk20.testnet
+   Type: SellShares
+   Amount: 2000000
+⚙️  Processing intent complete_flow_test_1756149193...
+❌ Cannot process intent: orderbook offline, adding to failed intents
+✅ Orderbook service is online
+🔄 Retrying 3 failed intents now that orderbook is online...
+🔄 Retrying intent: test_intent_1756064749
+⚙️  Processing intent test_intent_1756064749...
+📤 Submitting order to orderbook: {
+  "order_id": "order_test_intent_1756064749_1756149655859",
+  "intent_id": "test_intent_1756064749",
+  "user": "ashpk20.testnet",
+  "market_id": "market_1756064255487649923_ashpk20.testnet",
+  "condition_id": "ashpk20.testnet:market_1756064255487649923_ashpk20.testnet",
+  "outcome": 1,
+  "side": "Buy",
+  "order_type": "Market",
+  "price": 0,
+  "amount": "10000000",
+  "filled_amount": "0",
+  "status": "Pending",
+  "created_at": 1756149655,
+  "expires_at": 1756068349000
+}
+✅ Intent processed: 0 trades generated
+🔄 Retrying intent: simple_test_1756149030
+⚙️  Processing intent simple_test_1756149030...
+📤 Submitting order to orderbook: {
+  "order_id": "order_simple_test_1756149030_1756149655860",
+  "intent_id": "simple_test_1756149030",
+  "user": "ashpk20.testnet",
+  "market_id": "market_1756064255487649923_ashpk20.testnet",
+  "condition_id": "ashpk20.testnet:market_1756064255487649923_ashpk20.testnet",
+  "outcome": 1,
+  "side": "Buy",
+  "order_type": "Market",
+  "price": 0,
+  "amount": "5000000",
+  "filled_amount": "0",
+  "status": "Pending",
+  "created_at": 1756149655,
+  "expires_at": 1756152630000
+}
+✅ Intent processed: 0 trades generated
+🔄 Retrying intent: complete_flow_test_1756149193
+⚙️  Processing intent complete_flow_test_1756149193...
+📤 Submitting order to orderbook: {
+  "order_id": "order_complete_flow_test_1756149193_1756149655861",
+  "intent_id": "complete_flow_test_1756149193",
+  "user": "ashpk20.testnet",
+  "market_id": "market_1756064255487649923_ashpk20.testnet",
+  "condition_id": "ashpk20.testnet:market_1756064255487649923_ashpk20.testnet",
+  "outcome": 1,
+  "side": "Sell",
+  "order_type": "Market",
+  "price": 0,
+  "amount": "2000000",
+  "filled_amount": "0",
+  "status": "Pending",
+  "created_at": 1756149655,
+  "expires_at": 1756152793000
+}
+✅ Intent processed: 0 trades generated
+Function execution return value (printed to stdout):
+
+
+Here is your console command if you need to script it or re-run:
+    [33mnear contract call-function as-read-only verifier.ashpk20.testnet get_verified_intents json-args {} network-config testnet now[39m
+
+🔍 Raw NEAR CLI output:
+[
+  {
+    "amount": "10000000",
+    "cross_chain": null,
+    "deadline": 1756068349000000000,
+    "intent_id": "test_intent_1756064749",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  },
+  {
+    "amount": "5000000",
+    "cross_chain": null,
+    "deadline": 1756152630000000000,
+    "intent_id": "simple_test_1756149030",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  },
+  {
+    "amount": "2000000",
+    "cross_chain": null,
+    "deadline": 1756152793000000000,
+    "intent_id": "complete_flow_test_1756149193",
+    "intent_type": "SellShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  },
+  {
+    "amount": "10000000",
+    "cross_chain": null,
+    "deadline": 1756156850000000000,
+    "intent_id": "buy_limit_1756149650",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": 6000,
+    "min_price": null,
+    "order_type": "Limit",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  }
+]
+
+🔍 Extracted JSON string:
+[
+  {
+    "amount": "10000000",
+    "cross_chain": null,
+    "deadline": 1756068349000000000,
+    "intent_id": "test_intent_1756064749",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  },
+  {
+    "amount": "5000000",
+    "cross_chain": null,
+    "deadline": 1756152630000000000,
+    "intent_id": "simple_test_1756149030",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  },
+  {
+    "amount": "2000000",
+    "cross_chain": null,
+    "deadline": 1756152793000000000,
+    "intent_id": "complete_flow_test_1756149193",
+    "intent_type": "SellShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  },
+  {
+    "amount": "10000000",
+    "cross_chain": null,
+    "deadline": 1756156850000000000,
+    "intent_id": "buy_limit_1756149650",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": 6000,
+    "min_price": null,
+    "order_type": "Limit",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  }
+]
+🔍 Converted JSON string:
+[
+  {
+    "amount": "10000000",
+    "cross_chain": null,
+    "deadline": 1756068349000000000,
+    "intent_id": "test_intent_1756064749",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  },
+  {
+    "amount": "5000000",
+    "cross_chain": null,
+    "deadline": 1756152630000000000,
+    "intent_id": "simple_test_1756149030",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  },
+  {
+    "amount": "2000000",
+    "cross_chain": null,
+    "deadline": 1756152793000000000,
+    "intent_id": "complete_flow_test_1756149193",
+    "intent_type": "SellShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  },
+  {
+    "amount": "10000000",
+    "cross_chain": null,
+    "deadline": 1756156850000000000,
+    "intent_id": "buy_limit_1756149650",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": 6000,
+    "min_price": null,
+    "order_type": "Limit",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  }
+]
+🎯 New intent detected: buy_limit_1756149650
+   Market: market_1756064255487649923_ashpk20.testnet
+   Type: BuyShares
+   Amount: 10000000
+⚙️  Processing intent buy_limit_1756149650...
+📤 Submitting order to orderbook: {
+  "order_id": "order_buy_limit_1756149650_1756149665336",
+  "intent_id": "buy_limit_1756149650",
+  "user": "ashpk20.testnet",
+  "market_id": "market_1756064255487649923_ashpk20.testnet",
+  "condition_id": "ashpk20.testnet:market_1756064255487649923_ashpk20.testnet",
+  "outcome": 1,
+  "side": "Buy",
+  "order_type": "Limit",
+  "price": 6000,
+  "amount": "10000000",
+  "filled_amount": "0",
+  "status": "Pending",
+  "created_at": 1756149665,
+  "expires_at": 1756156850000
+}
+✅ Intent processed: 0 trades generated
+Function execution return value (printed to stdout):
+
+
+Here is your console command if you need to script it or re-run:
+    [33mnear contract call-function as-read-only verifier.ashpk20.testnet get_verified_intents json-args {} network-config testnet now[39m
+
+🔍 Raw NEAR CLI output:
+[
+  {
+    "amount": "10000000",
+    "cross_chain": null,
+    "deadline": 1756068349000000000,
+    "intent_id": "test_intent_1756064749",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  },
+  {
+    "amount": "5000000",
+    "cross_chain": null,
+    "deadline": 1756152630000000000,
+    "intent_id": "simple_test_1756149030",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  },
+  {
+    "amount": "2000000",
+    "cross_chain": null,
+    "deadline": 1756152793000000000,
+    "intent_id": "complete_flow_test_1756149193",
+    "intent_type": "SellShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  },
+  {
+    "amount": "10000000",
+    "cross_chain": null,
+    "deadline": 1756156850000000000,
+    "intent_id": "buy_limit_1756149650",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": 6000,
+    "min_price": null,
+    "order_type": "Limit",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  }
+]
+
+🔍 Extracted JSON string:
+[
+  {
+    "amount": "10000000",
+    "cross_chain": null,
+    "deadline": 1756068349000000000,
+    "intent_id": "test_intent_1756064749",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  },
+  {
+    "amount": "5000000",
+    "cross_chain": null,
+    "deadline": 1756152630000000000,
+    "intent_id": "simple_test_1756149030",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  },
+  {
+    "amount": "2000000",
+    "cross_chain": null,
+    "deadline": 1756152793000000000,
+    "intent_id": "complete_flow_test_1756149193",
+    "intent_type": "SellShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  },
+  {
+    "amount": "10000000",
+    "cross_chain": null,
+    "deadline": 1756156850000000000,
+    "intent_id": "buy_limit_1756149650",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": 6000,
+    "min_price": null,
+    "order_type": "Limit",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  }
+]
+🔍 Converted JSON string:
+[
+  {
+    "amount": "10000000",
+    "cross_chain": null,
+    "deadline": 1756068349000000000,
+    "intent_id": "test_intent_1756064749",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  },
+  {
+    "amount": "5000000",
+    "cross_chain": null,
+    "deadline": 1756152630000000000,
+    "intent_id": "simple_test_1756149030",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  },
+  {
+    "amount": "2000000",
+    "cross_chain": null,
+    "deadline": 1756152793000000000,
+    "intent_id": "complete_flow_test_1756149193",
+    "intent_type": "SellShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  },
+  {
+    "amount": "10000000",
+    "cross_chain": null,
+    "deadline": 1756156850000000000,
+    "intent_id": "buy_limit_1756149650",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": 6000,
+    "min_price": null,
+    "order_type": "Limit",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  }
+]
+Function execution return value (printed to stdout):
+
+
+Here is your console command if you need to script it or re-run:
+    [33mnear contract call-function as-read-only verifier.ashpk20.testnet get_verified_intents json-args {} network-config testnet now[39m
+
+🔍 Raw NEAR CLI output:
+[
+  {
+    "amount": "10000000",
+    "cross_chain": null,
+    "deadline": 1756068349000000000,
+    "intent_id": "test_intent_1756064749",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  },
+  {
+    "amount": "5000000",
+    "cross_chain": null,
+    "deadline": 1756152630000000000,
+    "intent_id": "simple_test_1756149030",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  },
+  {
+    "amount": "2000000",
+    "cross_chain": null,
+    "deadline": 1756152793000000000,
+    "intent_id": "complete_flow_test_1756149193",
+    "intent_type": "SellShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  },
+  {
+    "amount": "10000000",
+    "cross_chain": null,
+    "deadline": 1756156850000000000,
+    "intent_id": "buy_limit_1756149650",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": 6000,
+    "min_price": null,
+    "order_type": "Limit",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  },
+  {
+    "amount": "5000000",
+    "cross_chain": null,
+    "deadline": 1756156873000000000,
+    "intent_id": "sell_market_1756149673",
+    "intent_type": "SellShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": 4000,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "alice.ashpk20.testnet"
+  }
+]
+
+🔍 Extracted JSON string:
+[
+  {
+    "amount": "10000000",
+    "cross_chain": null,
+    "deadline": 1756068349000000000,
+    "intent_id": "test_intent_1756064749",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  },
+  {
+    "amount": "5000000",
+    "cross_chain": null,
+    "deadline": 1756152630000000000,
+    "intent_id": "simple_test_1756149030",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  },
+  {
+    "amount": "2000000",
+    "cross_chain": null,
+    "deadline": 1756152793000000000,
+    "intent_id": "complete_flow_test_1756149193",
+    "intent_type": "SellShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  },
+  {
+    "amount": "10000000",
+    "cross_chain": null,
+    "deadline": 1756156850000000000,
+    "intent_id": "buy_limit_1756149650",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": 6000,
+    "min_price": null,
+    "order_type": "Limit",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  },
+  {
+    "amount": "5000000",
+    "cross_chain": null,
+    "deadline": 1756156873000000000,
+    "intent_id": "sell_market_1756149673",
+    "intent_type": "SellShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": 4000,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "alice.ashpk20.testnet"
+  }
+]
+🔍 Converted JSON string:
+[
+  {
+    "amount": "10000000",
+    "cross_chain": null,
+    "deadline": 1756068349000000000,
+    "intent_id": "test_intent_1756064749",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  },
+  {
+    "amount": "5000000",
+    "cross_chain": null,
+    "deadline": 1756152630000000000,
+    "intent_id": "simple_test_1756149030",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  },
+  {
+    "amount": "2000000",
+    "cross_chain": null,
+    "deadline": 1756152793000000000,
+    "intent_id": "complete_flow_test_1756149193",
+    "intent_type": "SellShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": null,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  },
+  {
+    "amount": "10000000",
+    "cross_chain": null,
+    "deadline": 1756156850000000000,
+    "intent_id": "buy_limit_1756149650",
+    "intent_type": "BuyShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": 6000,
+    "min_price": null,
+    "order_type": "Limit",
+    "outcome": 1,
+    "user": "ashpk20.testnet"
+  },
+  {
+    "amount": "5000000",
+    "cross_chain": null,
+    "deadline": 1756156873000000000,
+    "intent_id": "sell_market_1756149673",
+    "intent_type": "SellShares",
+    "market_id": "market_1756064255487649923_ashpk20.testnet",
+    "max_price": null,
+    "min_price": 4000,
+    "order_type": "Market",
+    "outcome": 1,
+    "user": "alice.ashpk20.testnet"
+  }
+]
+🎯 New intent detected: sell_market_1756149673
+   Market: market_1756064255487649923_ashpk20.testnet
+   Type: SellShares
+   Amount: 5000000
+⚙️  Processing intent sell_market_1756149673...
+📤 Submitting order to orderbook: {
+  "order_id": "order_sell_market_1756149673_1756149685417",
+  "intent_id": "sell_market_1756149673",
+  "user": "alice.ashpk20.testnet",
+  "market_id": "market_1756064255487649923_ashpk20.testnet",
+  "condition_id": "alice.ashpk20.testnet:market_1756064255487649923_ashpk20.testnet",
+  "outcome": 1,
+  "side": "Sell",
+  "order_type": "Market",
+  "price": 0,
+  "amount": "5000000",
+  "filled_amount": "0",
+  "status": "Pending",
+  "created_at": 1756149685,
+  "expires_at": 1756156873000
+}
+✅ Intent processed: 1 trades generated
+🔧 Settling 1 pending trades...
+[32m INFO[0m Unsigned transaction:
+ |    signer_id:    ashpk20.testnet
+ |    receiver_id:  solver.ashpk20.testnet
+ |    actions:
+ |       -- function call:      
+ |                       method name:  settle_trade
+ |                       args:         {
+ |                                       "price": 6000,
+ |                                       "size": "5000000",
+ |                                       "trade_id": "f4363270-9610-4e3d-8b08-770cedffaa9e",
+ |                                       "trade_type": "DirectMatch"
+ |                                     }
+ |                       gas:          300.0 Tgas
+ |                       deposit:      0 NEAR
+
+[32m INFO[0m Your transaction was signed successfully.
+ |    Public key: ed25519:GFotLqJv95evXmZyZoHaXHMf3jxkGTEGr2fZzc7zP16q
+ |    Signature:  ed25519:7dRZzFtGB7VEyQzSYg1BTMesAfqwBrwKuaPjnMbZUXZqqgZzPqWkhvUfrc9yatYmmGvhTwgeSrKaxDg1cLLDKyT
+
+[31mERROR[0m Transaction failed
+ |    Gas burned: 1.3 Tgas
+ |    Transaction fee: 0.000120210935788 NEAR
+ |    Transaction ID: 2sb9fDtyjjyFmzR7AVaD4ByNoqvY4e81dJFbYUNT9e9q
+ |    To see the transaction in the transaction explorer, please open this url in your browser:
+ |    https://explorer.testnet.near.org/transactions/2sb9fDtyjjyFmzR7AVaD4ByNoqvY4e81dJFbYUNT9e9q
+
+
+Here is your console command if you need to script it or re-run:
+    [33mnear contract call-function as-transaction solver.ashpk20.testnet settle_trade json-args '{"trade_id":"f4363270-9610-4e3d-8b08-770cedffaa9e","size":"5000000","price":6000,"trade_type":"DirectMatch"}' prepaid-gas '300.0 Tgas' attached-deposit '0 NEAR' sign-as ashpk20.testnet network-config testnet sign-with-keychain send[39m
+
+Error: 
+   0: [91mError: An error occurred during a `FunctionCall` action.
+      MethodResolveError(MethodNotFound)[0m
+
+Location:
+   [35msrc/common.rs[0m:[35m1139[0m
+❌ Failed to settle trade f4363270-9610-4e3d-8b08-770cedffaa9e: Command failed: near call solver.ashpk20.testnet settle_trade '{"trade_id":"f4363270-9610-4e3d-8b08-770cedffaa9e","size":"5000000","price":6000,"trade_type":"DirectMatch"}' --accountId ashpk20.testnet --gas 300000000000000
+[32m INFO[0m Unsigned transaction:
+ |    signer_id:    ashpk20.testnet
+ |    receiver_id:  solver.ashpk20.testnet
+ |    actions:
+ |       -- function call:      
+ |                       method name:  settle_trade
+ |                       args:         {
+ |                                       "price": 6000,
+ |                                       "size": "5000000",
+ |                                       "trade_id": "f4363270-9610-4e3d-8b08-770cedffaa9e",
+ |                                       "trade_type": "DirectMatch"
+ |                                     }
+ |                       gas:          300.0 Tgas
+ |                       deposit:      0 NEAR
+
+[32m INFO[0m Your transaction was signed successfully.
+ |    Public key: ed25519:GFotLqJv95evXmZyZoHaXHMf3jxkGTEGr2fZzc7zP16q
+ |    Signature:  ed25519:7dRZzFtGB7VEyQzSYg1BTMesAfqwBrwKuaPjnMbZUXZqqgZzPqWkhvUfrc9yatYmmGvhTwgeSrKaxDg1cLLDKyT
+
+[31mERROR[0m Transaction failed
+ |    Gas burned: 1.3 Tgas
+ |    Transaction fee: 0.000120210935788 NEAR
+ |    Transaction ID: 2sb9fDtyjjyFmzR7AVaD4ByNoqvY4e81dJFbYUNT9e9q
+ |    To see the transaction in the transaction explorer, please open this url in your browser:
+ |    https://explorer.testnet.near.org/transactions/2sb9fDtyjjyFmzR7AVaD4ByNoqvY4e81dJFbYUNT9e9q
+
+
+Here is your console command if you need to script it or re-run:
+    [33mnear contract call-function as-transaction solver.ashpk20.testnet settle_trade json-args '{"trade_id":"f4363270-9610-4e3d-8b08-770cedffaa9e","size":"5000000","price":6000,"trade_type":"DirectMatch"}' prepaid-gas '300.0 Tgas' attached-deposit '0 NEAR' sign-as ashpk20.testnet network-config testnet sign-with-keychain send[39m
+
+Error: 
+   0: [91mError: An error occurred during a `FunctionCall` action.
+      MethodResolveError(MethodNotFound)[0m
+
+Location:
+   [35msrc/common.rs[0m:[35m1139[0m
+
+🔧 Settling 1 pending trades...
+[32m INFO[0m Unsigned transaction:
+ |    signer_id:    ashpk20.testnet
+ |    receiver_id:  solver.ashpk20.testnet
+ |    actions:
+ |       -- function call:      
+ |                       method name:  settle_trade
+ |                       args:         {
+ |                                       "price": 6000,
+ |                                       "size": "5000000",
+ |                                       "trade_id": "f4363270-9610-4e3d-8b08-770cedffaa9e",
+ |                                       "trade_type": "DirectMatch"
+ |                                     }
+ |                       gas:          300.0 Tgas
+ |                       deposit:      0 NEAR
+
+[32m INFO[0m Your transaction was signed successfully.
+ |    Public key: ed25519:GFotLqJv95evXmZyZoHaXHMf3jxkGTEGr2fZzc7zP16q
+ |    Signature:  ed25519:cmeWii7cn9hbkiPShw29HNcpARCZaYDtomdY3NrSA6V8EiCFvxxkMhCeiiHSCMRUrnds6w2iBwTj4uwM49sxBAc
+
+[31mERROR[0m Transaction failed
+ |    Gas burned: 1.3 Tgas
+ |    Transaction fee: 0.000120210935788 NEAR
+ |    Transaction ID: EtXmZq64mAMxbrpkJoatvXJ9nDjVXjLiBtPXEEK4kD2e
+ |    To see the transaction in the transaction explorer, please open this url in your browser:
+ |    https://explorer.testnet.near.org/transactions/EtXmZq64mAMxbrpkJoatvXJ9nDjVXjLiBtPXEEK4kD2e
+
+
+Here is your console command if you need to script it or re-run:
+    [33mnear contract call-function as-transaction solver.ashpk20.testnet settle_trade json-args '{"trade_id":"f4363270-9610-4e3d-8b08-770cedffaa9e","size":"5000000","price":6000,"trade_type":"DirectMatch"}' prepaid-gas '300.0 Tgas' attached-deposit '0 NEAR' sign-as ashpk20.testnet network-config testnet sign-with-keychain send[39m
+
+Error: 
+   0: [91mError: An error occurred during a `FunctionCall` action.
+      MethodResolveError(MethodNotFound)[0m
+
+Location:
+   [35msrc/common.rs[0m:[35m1139[0m
+❌ Failed to settle trade f4363270-9610-4e3d-8b08-770cedffaa9e: Command failed: near call solver.ashpk20.testnet settle_trade '{"trade_id":"f4363270-9610-4e3d-8b08-770cedffaa9e","size":"5000000","price":6000,"trade_type":"DirectMatch"}' --accountId ashpk20.testnet --gas 300000000000000
+[32m INFO[0m Unsigned transaction:
+ |    signer_id:    ashpk20.testnet
+ |    receiver_id:  solver.ashpk20.testnet
+ |    actions:
+ |       -- function call:      
+ |                       method name:  settle_trade
+ |                       args:         {
+ |                                       "price": 6000,
+ |                                       "size": "5000000",
+ |                                       "trade_id": "f4363270-9610-4e3d-8b08-770cedffaa9e",
+ |                                       "trade_type": "DirectMatch"
+ |                                     }
+ |                       gas:          300.0 Tgas
+ |                       deposit:      0 NEAR
+
+[32m INFO[0m Your transaction was signed successfully.
+ |    Public key: ed25519:GFotLqJv95evXmZyZoHaXHMf3jxkGTEGr2fZzc7zP16q
+ |    Signature:  ed25519:cmeWii7cn9hbkiPShw29HNcpARCZaYDtomdY3NrSA6V8EiCFvxxkMhCeiiHSCMRUrnds6w2iBwTj4uwM49sxBAc
+
+[31mERROR[0m Transaction failed
+ |    Gas burned: 1.3 Tgas
+ |    Transaction fee: 0.000120210935788 NEAR
+ |    Transaction ID: EtXmZq64mAMxbrpkJoatvXJ9nDjVXjLiBtPXEEK4kD2e
+ |    To see the transaction in the transaction explorer, please open this url in your browser:
+ |    https://explorer.testnet.near.org/transactions/EtXmZq64mAMxbrpkJoatvXJ9nDjVXjLiBtPXEEK4kD2e
+
+
+Here is your console command if you need to script it or re-run:
+    [33mnear contract call-function as-transaction solver.ashpk20.testnet settle_trade json-args '{"trade_id":"f4363270-9610-4e3d-8b08-770cedffaa9e","size":"5000000","price":6000,"trade_type":"DirectMatch"}' prepaid-gas '300.0 Tgas' attached-deposit '0 NEAR' sign-as ashpk20.testnet network-config testnet sign-with-keychain send[39m
+
+Error: 
+   0: [91mError: An error occurred during a `FunctionCall` action.
+      MethodResolveError(MethodNotFound)[0m
+
+Location:
+   [35msrc/common.rs[0m:[35m1139[0m
+
+
+🛑 Received SIGTERM, shutting down gracefully...
+🛑 Stopping solver daemon...
+✅ Solver daemon stopped

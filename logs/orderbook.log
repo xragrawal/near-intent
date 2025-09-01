@@ -1,0 +1,79 @@
+warning: unused variable: `state`
+   --> orderbook-service/src/api/handlers.rs:236:50
+    |
+236 | async fn websocket_connection(socket: WebSocket, state: AppState) {
+    |                                                  ^^^^^ help: if this is intentional, prefix it with an underscore: `_state`
+    |
+    = note: `#[warn(unused_variables)]` on by default
+
+warning: unused variable: `contract_id`
+   --> orderbook-service/src/near_client/mod.rs:147:9
+    |
+147 |         contract_id: &str,
+    |         ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_contract_id`
+
+warning: unused variable: `args`
+   --> orderbook-service/src/near_client/mod.rs:149:9
+    |
+149 |         args: Vec<u8>,
+    |         ^^^^ help: if this is intentional, prefix it with an underscore: `_args`
+
+warning: field `settlement_manager` is never read
+  --> orderbook-service/src/matching/mod.rs:24:5
+   |
+20 | pub struct MatchingEngine {
+   |            -------------- field in this struct
+...
+24 |     settlement_manager: Arc<SettlementManager>,
+   |     ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: field `pending_settlements` is never read
+  --> orderbook-service/src/matching/settlement.rs:18:5
+   |
+15 | pub struct SettlementManager {
+   |            ----------------- field in this struct
+...
+18 |     pending_settlements: HashMap<Uuid, SettlementBatch>,
+   |     ^^^^^^^^^^^^^^^^^^^
+
+warning: fields `signer_account` and `verifier_contract` are never read
+  --> orderbook-service/src/near_client/mod.rs:17:5
+   |
+15 | pub struct NearClient {
+   |            ---------- fields in this struct
+16 |     solver_account: AccountId,
+17 |     signer_account: AccountId,
+   |     ^^^^^^^^^^^^^^
+18 |     verifier_contract: AccountId,
+   |     ^^^^^^^^^^^^^^^^^
+
+warning: unused `std::result::Result` that must be used
+  --> orderbook-service/src/matching/mod.rs:42:13
+   |
+42 |             settlement_manager_clone.run(trade_receiver).await;
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: this `Result` may be an `Err` variant, which should be handled
+   = note: `#[warn(unused_must_use)]` on by default
+help: use `let _ = ...` to ignore the resulting value
+   |
+42 |             let _ = settlement_manager_clone.run(trade_receiver).await;
+   |             +++++++
+
+warning: `orderbook-service` (lib) generated 7 warnings
+    Finished `release` profile [optimized] target(s) in 0.10s
+     Running `/Users/ash/intent-marketplace/hello-near/target/release/orderbook-service`
+[2m2025-08-24T20:20:13.272571Z[0m [32m INFO[0m [2morderbook_service[0m[2m:[0m Starting NEAR Prediction Marketplace Orderbook Service
+[2m2025-08-24T20:20:13.272656Z[0m [32m INFO[0m [2morderbook_service::matching[0m[2m:[0m Matching engine started
+[2m2025-08-24T20:20:13.272663Z[0m [32m INFO[0m [2morderbook_service::matching[0m[2m:[0m Restoring orderbooks from database...
+[2m2025-08-24T20:20:13.272666Z[0m [32m INFO[0m [2morderbook_service::matching[0m[2m:[0m Restored 0 markets
+[2m2025-08-24T20:20:13.272670Z[0m [32m INFO[0m [2morderbook_service::matching::settlement[0m[2m:[0m Settlement manager started
+[2m2025-08-24T20:20:13.272780Z[0m [32m INFO[0m [2morderbook_service[0m[2m:[0m Orderbook service listening on http://0.0.0.0:8080
+[2m2025-08-24T20:20:29.080144Z[0m [32m INFO[0m [2morderbook_service::solver_integration[0m[2m:[0m Processing solver order: order_test_intent_1756064749_1756066829078
+[2m2025-08-24T20:20:29.080165Z[0m [32m INFO[0m [2morderbook_service::matching::engine[0m[2m:[0m Market order partially filled: 10000000 remaining
+[2m2025-08-24T20:20:29.080171Z[0m [32m INFO[0m [2morderbook_service::matching::engine[0m[2m:[0m Market order generated 0 trades
+[2m2025-08-24T20:20:29.080175Z[0m [32m INFO[0m [2morderbook_service::matching[0m[2m:[0m Order ba34e418-a119-4481-abca-117fd87edbe9 submitted, generated 0 trades
+[2m2025-08-24T20:20:29.080179Z[0m [32m INFO[0m [2morderbook_service::solver_integration[0m[2m:[0m Processed solver order order_test_intent_1756064749_1756066829078 -> 0 trades
+[2m2025-08-24T20:58:23.617800Z[0m [32m INFO[0m [2morderbook_service::matching[0m[2m:[0m Expired 1 orders
